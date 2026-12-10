@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Store Name — Portland, Texas</title>
+<meta name="description" content="A new online store concept for a small business in Portland, Texas.">
+<style>
+:root{--bg:#FAF7F2;--ink:#16181D;--cobalt:#2440C9;--orange:#D9551E;--sand:#E9DFD2;--card:#FFFFFF;--muted:#4B4F57}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid #E4DACA;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-weight:900;letter-spacing:-.03em;font-size:1.3rem}
+.brand small{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.links{display:none;gap:26px;font-weight:650;font-size:.95rem}
+.links a{text-decoration:none}.links a:hover{color:var(--cobalt)}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#FFF;font-weight:750;cursor:pointer;font:inherit}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--orange);color:#FFF;font-size:.82rem;font-weight:800}
+.badge.pulse{animation:pulse .45s ease}
+@keyframes pulse{40%{transform:scale(1.35)}}
+.hero{padding:52px 0 36px;display:grid;gap:34px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:850;color:var(--cobalt);margin:0 0 14px}
+h1,h2{letter-spacing:-.035em;line-height:1.02;margin:0;font-weight:900}
+h1{font-size:clamp(2.7rem,9.5vw,5rem);max-width:10ch}
+h2{font-size:clamp(1.9rem,6vw,3rem)}
+.lede{font-size:1.13rem;color:var(--muted);max-width:34rem;margin:20px 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;background:var(--cobalt);color:#FFF;font-weight:800;text-decoration:none;border:2px solid var(--cobalt);transition:transform .18s ease,background .18s ease}
+.btn:hover{background:#1A31A0;transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.quiet{font-weight:750;color:var(--ink);text-underline-offset:4px}
+.visual{position:relative;min-height:380px;border-radius:32px;overflow:hidden;background:linear-gradient(150deg,#F3D9B8,#E86A33 58%,#B84A1D);box-shadow:0 24px 50px rgba(80,40,10,.18);padding:22px}
+.tile{position:absolute;background:rgba(255,253,248,.96);border-radius:20px;padding:16px;width:44%;box-shadow:0 14px 30px rgba(60,30,5,.16)}
+.tile .ph{height:86px;border-radius:14px;background:linear-gradient(140deg,var(--sand),#D8C6AC);display:grid;place-items:center;color:#7A5B38;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+.tile b{display:block;margin-top:10px}.tile span{color:var(--muted);font-size:.92rem}
+.t1{left:6%;top:8%;transform:rotate(-3deg)}.t2{right:6%;top:26%;transform:rotate(3deg)}.t3{left:14%;bottom:7%;transform:rotate(2deg)}
+section{padding:42px 0}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.cat{border-radius:24px;padding:24px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s ease}
+.cat:hover{transform:translateY(-3px)}
+.cat h3{margin:0;font-size:1.15rem}.cat p{margin:4px 0 0;font-size:.92rem}
+.c1{background:#DCE3FF}.c2{background:#FFE3D3}.c3{background:#E4EFE0}.c4{background:#F6E8C8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.product{background:var(--card);border:1px solid #E7DCC9;border-radius:24px;padding:16px;transition:transform .2s ease,box-shadow .2s ease}
+.product:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(60,40,10,.10)}
+.ph2{height:120px;border-radius:16px;background:linear-gradient(140deg,var(--sand),#DCC9AC);display:grid;place-items:center;color:#7A5B38;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:10px}
+.product h3{margin:14px 0 2px;font-size:1.02rem}
+.price{color:var(--muted);margin:0 0 12px}
+.add{min-height:46px;width:100%;border-radius:999px;border:2px solid var(--ink);background:#FFF;font-weight:800;cursor:pointer;font:inherit;transition:background .18s ease,color .18s ease}
+.add:hover{background:var(--ink);color:#FFF}
+.cards{display:grid;gap:14px;margin-top:26px}
+.card{background:var(--sand);border-radius:24px;padding:24px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:#3F434B}
+.cta{background:var(--ink);color:#FFF8EE;border-radius:32px;padding:40px 28px}
+.cta p{color:#D8D3C8;max-width:36rem}
+.cta .btn{background:var(--orange);border-color:var(--orange)}
+footer{padding:34px 0 96px;color:var(--muted);font-size:.95rem}
+.stickybar{position:fixed;left:16px;right:16px;bottom:16px;background:var(--ink);color:#FFF;border-radius:999px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:750;transform:translateY(140%);transition:transform .35s ease;box-shadow:0 18px 36px rgba(0,0,0,.25);z-index:20}
+.stickybar.show{transform:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:760px){
+.links{display:flex}
+.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:72px}
+.bento{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:repeat(3,1fr)}
+.cards{grid-template-columns:repeat(3,1fr)}
+.cta{padding:56px}
+.stickybar{left:auto;right:28px;min-width:320px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand">Your Store Name<small>Portland, Texas</small></div>
+<nav class="links" aria-label="Main"><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#built">Built your way</a><a href="#contact">Contact</a></nav>
+<button class="cartbtn" type="button" aria-label="Cart">Cart <span class="badge" id="cartCount">0</span></button>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div class="reveal">
+<p class="eyebrow">New store · Portland, Texas</p>
+<h1>A store that feels easy from the first tap.</h1>
+<p class="lede">A new storefront built around your real products — fast to browse, simple to buy from, and ready for the systems you already have in mind.</p>
+<div class="actions"><a class="btn" href="#shop">Shop the concept</a><a class="quiet" href="#built">Talk systems with us</a></div>
+</div>
+<div class="visual reveal" role="img" aria-label="Placeholder product tiles for your store photography">
+<div class="tile t1"><div class="ph">Your product photo</div><b>Product name</b><span>Price</span></div>
+<div class="tile t2"><div class="ph">Your product photo</div><b>Product name</b><span>Price</span></div>
+<div class="tile t3"><div class="ph">Your product photo</div><b>Product name</b><span>Price</span></div>
+</div>
+</div>
+<section id="categories" class="reveal">
+<p class="eyebrow">Categories</p>
+<h2>Your range, organized your way.</h2>
+<div class="bento">
+<article class="cat c1"><h3>Category one</h3><p>Swap in your real range</p></article>
+<article class="cat c2"><h3>Category two</h3><p>Swap in your real range</p></article>
+<article class="cat c3"><h3>Category three</h3><p>Swap in your real range</p></article>
+<article class="cat c4"><h3>Category four</h3><p>Swap in your real range</p></article>
+</div>
+</section>
+<section id="shop" class="reveal">
+<p class="eyebrow">Shop</p>
+<h2>Try adding something.</h2>
+<div class="grid" id="productGrid"></div>
+<p class="sr" aria-live="polite" id="cartLive"></p>
+</section>
+<section id="built" class="reveal">
+<p class="eyebrow">Built your way</p>
+<h2>You bring the systems. We make them feel effortless.</h2>
+<div class="cards">
+<article class="card"><h3>The front-end you have in mind</h3><p>The look and flow you want customers to feel, built properly.</p></article>
+<article class="card"><h3>The back-end you want to discuss</h3><p>Orders, inventory, and payments — talked through before anything is locked in.</p></article>
+<article class="card"><h3>A platform that fits both</h3><p>Recommended to match your systems, not to box you in.</p></article>
+</div>
+</section>
+<section id="contact" class="reveal"><div class="cta">
+<h2>Tell us the systems you're thinking of.</h2>
+<p>Front-end, back-end, both — send the names and we'll map the store around them. Your call on every choice.</p>
+<a class="btn" href="mailto:?subject=New%20online%20store">Start the conversation</a>
+</div></section>
+</main>
+<footer><div class="wrap">Your Store Name · Portland, Texas · Concept mockup — your real name, products, and prices drop straight in.</div></footer>
+<div class="stickybar" id="stickyBar"><span id="stickyText">Cart</span><span>Review →</span></div>
+<script>
+const grid=document.getElementById('productGrid');
+for(let i=0;i<6;i++){
+  const el=document.createElement('article');el.className='product';
+  el.innerHTML='<div class="ph2">Your product photo</div><h3>Product name</h3><p class="price">Price</p><button class="add" type="button">Add to cart</button>';
+  grid.appendChild(el);
+}
+let count=0;
+const badge=document.getElementById('cartCount'),bar=document.getElementById('stickyBar'),
+stickyText=document.getElementById('stickyText'),live=document.getElementById('cartLive');
+grid.addEventListener('click',e=>{
+  if(!e.target.classList.contains('add'))return;
+  count++;badge.textContent=count;
+  badge.classList.remove('pulse');void badge.offsetWidth;badge.classList.add('pulse');
+  stickyText.textContent='Cart · '+count+(count===1?' item':' items');
+  bar.classList.add('show');
+  live.textContent=count+(count===1?' item':' items')+' in cart';
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
