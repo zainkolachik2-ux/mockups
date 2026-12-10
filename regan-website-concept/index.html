@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr Regan McCormack — West Bend, Wisconsin</title>
+<meta name="description" content="A simple website concept for Dr Regan McCormack in West Bend, Wisconsin, with biography and new patient forms.">
+<style>
+:root{--bg:#F7F5EF;--ink:#1E2B28;--teal:#17594F;--teal2:#11453D;--sage:#9DB8A4;--sand:#E9E2D2;--card:#FFFDF8;--mut:#55665F}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid #E2DCCB}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.15rem}.brand small{display:block;font-family:inherit;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.links{display:none;gap:24px;font-weight:600;font-size:.95rem}.links a{text-decoration:none}.links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--teal);color:#F4FBF6;font-weight:700;text-decoration:none;border:2px solid var(--teal);transition:transform .18s,background .18s}
+.btn:hover{background:var(--teal2);transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--teal)}
+.hero{padding:54px 0 42px;display:grid;gap:38px;align-items:center}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--teal)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.05;letter-spacing:-.015em;margin:.35em 0}
+h1{font-size:clamp(2.5rem,8vw,4.5rem)}h2{font-size:clamp(1.9rem,5.5vw,3rem)}
+.lede{font-size:1.12rem;color:var(--mut);max-width:34rem}.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photo{min-height:320px;border-radius:160px 160px 26px 26px;display:grid;place-items:center;text-align:center;padding:22px;color:#F7FBF7;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.76rem}
+.photo.a{background:linear-gradient(160deg,#7FA98F,#17594F)}.photo.b{background:linear-gradient(160deg,#C9B892,#8A6D3B);margin-top:44px}
+section{padding:42px 0}.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;font-weight:800;color:var(--teal)}
+.strip{display:grid;gap:14px}.strip div{background:var(--card);border:1px solid #E4DCC8;border-radius:22px;padding:20px 24px;font-weight:700}
+.strip span{display:block;font-weight:400;color:var(--mut);margin-top:4px}
+.split{display:grid;gap:30px;align-items:center}
+.bento{display:grid;gap:16px;margin-top:24px}.cell{background:var(--card);border:1px solid #E4DCC8;border-radius:26px;padding:26px;box-shadow:0 10px 30px rgba(30,60,50,.05)}
+.cell h3{font-family:Georgia,serif;font-size:1.4rem;margin:.2em 0}.cell p{color:var(--mut)}
+.dl{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:999px;background:var(--sand);font-weight:700;text-decoration:none;margin-top:10px}
+.dl:hover{background:#DED2B8}
+.note{background:#EDF3EC;border:1px solid #CFE0D2;border-radius:22px;padding:20px 24px;color:var(--mut);margin-top:18px}
+.cta{background:var(--teal);color:#F4FBF6;border-radius:32px;padding:42px 28px;text-align:center}.cta p{color:#D8EADD;max-width:36rem;margin-inline:auto}
+.cta .btn{background:#F4FBF6;color:var(--teal);border-color:#F4FBF6}
+footer{padding:34px 0 46px;color:var(--mut);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}.reveal.in{opacity:1;transform:none}
+@media(min-width:820px){.links{display:flex}.hero{grid-template-columns:1.05fr .95fr;padding-top:74px}.strip{grid-template-columns:repeat(3,1fr)}.bento{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:.9fr 1.1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header><div class="wrap nav"><div class="brand">Dr Regan McCormack<small>West Bend, Wisconsin</small></div>
+<nav class="links" aria-label="Pages"><a href="#about">About</a><a href="#forms">New Patients</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#forms">New patient forms</a></div></header>
+<main><div class="wrap hero">
+<div><p class="eyebrow">West Bend, Wisconsin</p>
+<h1>Care that starts with knowing your doctor.</h1>
+<p class="lede">A simple home for the practice — the biography, the new-patient forms, and a clear way to get in touch. Nothing complicated.</p>
+<div class="actions"><a class="btn" href="#forms">Download new patient forms</a><a class="btn ghost" href="#about">Meet Dr McCormack</a></div></div>
+<div class="photos" role="img" aria-label="Placeholder photos for Dr Regan McCormack and the practice">
+<div class="photo a">Your photo here</div><div class="photo b">Practice photo here</div></div>
+</div>
+
+<section><div class="wrap strip reveal">
+<div>Biography<span>Who Dr McCormack is, in plain words.</span></div>
+<div>New patient forms<span>Download, complete, and bring to your first visit.</span></div>
+<div>West Bend, Wisconsin<span>Local care, easy to find.</span></div>
+</div></section>
+
+<section id="about"><div class="wrap split reveal">
+<div class="photo a" role="img" aria-label="Placeholder portrait photo">Your photo here</div>
+<div><p class="kicker">Biography</p><h2>Meet Dr Regan McCormack.</h2>
+<p class="lede">Your biography goes here — your background, your approach to care, and what patients can expect when they walk in.</p>
+<p class="lede">Credentials and training details drop straight into this space, exactly as you'd like them shown.</p></div>
+</div></section>
+
+<section id="forms"><div class="wrap reveal"><p class="kicker">New patients</p><h2>Forms, ready before you arrive.</h2>
+<div class="bento">
+<article class="cell"><h3>New patient intake</h3><p>Your intake form PDF replaces this placeholder.</p><a class="dl" href="#forms" aria-label="Download new patient intake form placeholder">Download form ↓</a></article>
+<article class="cell"><h3>Health history</h3><p>Your health history form PDF replaces this placeholder.</p><a class="dl" href="#forms" aria-label="Download health history form placeholder">Download form ↓</a></article>
+<article class="cell"><h3>Consent forms</h3><p>Your consent form PDFs replace this placeholder.</p><a class="dl" href="#forms" aria-label="Download consent forms placeholder">Download forms ↓</a></article>
+</div>
+<p class="note">Please complete your forms and bring them to your first visit — it saves time when you arrive.</p>
+</div></section>
+
+<section id="contact"><div class="wrap reveal"><div class="cta"><h2>Send the forms and photos, and this page is ready.</h2>
+<p>That's all it takes — your real biography, a couple of pictures, and the form PDFs.</p>
+<a class="btn" href="#forms">See the forms section</a></div></div></section>
+</main>
+<footer class="wrap"><span>Dr Regan McCormack · West Bend, Wisconsin</span><span>About · New Patients · Contact</span></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>

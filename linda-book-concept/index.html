@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linda Sonnett Carlson — Book Website Concept</title>
+<meta name="description" content="A creative four-page book website concept for Linda Sonnett Carlson in Louisville, Colorado.">
+<style>
+:root{--ivory:#FAF5EC;--ink:#2A211C;--wine:#6E2434;--wine2:#571B29;--gold:#9A741F;--sand:#EFE0D2;--card:#FFFDF8;--mut:#66584E}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(250,245,236,.93);backdrop-filter:blur(10px);border-bottom:1px solid #E8D9C4}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.15rem}.brand small{display:block;font-family:inherit;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.links{display:none;gap:24px;font-weight:600;font-size:.95rem}.links a{text-decoration:none}.links a:hover{color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--wine);color:#FFF6E8;font-weight:700;text-decoration:none;border:2px solid var(--wine);transition:transform .18s,background .18s}
+.btn:hover{background:var(--wine2);transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--wine)}
+.hero{padding:54px 0 42px;display:grid;gap:38px;align-items:center}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--wine)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.04;letter-spacing:-.015em;margin:.35em 0}
+h1{font-size:clamp(2.5rem,8vw,4.6rem)}h2{font-size:clamp(1.9rem,5.5vw,3rem)}
+.lede{font-size:1.12rem;color:var(--mut);max-width:34rem}.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.bookstage{display:grid;place-items:center;padding:34px 18px;background:radial-gradient(circle at 30% 20%,#FFF8EA,transparent 55%),linear-gradient(145deg,var(--sand),#E3CDB2);border-radius:32px;min-height:430px}
+.book{width:min(270px,78vw);aspect-ratio:2/3;background:linear-gradient(160deg,#7C2A3D,#571B29 70%);color:#FFF3DC;border-radius:6px 18px 18px 6px;box-shadow:-14px 22px 44px rgba(60,25,20,.35),inset 10px 0 18px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:space-between;padding:34px 28px 28px 40px;transform:rotate(-3deg);transition:transform .3s}
+.book:hover{transform:rotate(-1deg) translateY(-5px)}
+.book .rule{width:52px;height:3px;background:var(--gold);border-radius:99px}
+.book h3{font-family:Georgia,serif;font-size:2rem;line-height:1.08;margin:16px 0 8px}
+.book p{margin:0;color:#F3DFC2}.book .author{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:800}
+section{padding:42px 0}.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;font-weight:800;color:var(--wine)}
+.bento{display:grid;gap:16px;margin-top:24px}.cell{background:var(--card);border:1px solid #EBDCC4;border-radius:26px;padding:26px;box-shadow:0 10px 30px rgba(80,50,20,.06);transition:transform .2s}
+.cell:hover{transform:translateY(-3px)}.cell h3{font-family:Georgia,serif;font-size:1.45rem;margin:.2em 0}.cell p{color:var(--mut);margin:.4em 0}
+.num{font-family:Georgia,serif;color:var(--gold);font-size:1.1rem;font-weight:700}
+.split{display:grid;gap:28px;align-items:center}.photo{min-height:340px;border-radius:180px 180px 28px 28px;background:linear-gradient(160deg,#D9B98F,#A9714B);display:grid;place-items:center;color:#FFF8EC;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;text-align:center;padding:24px}
+.list{list-style:none;padding:0;margin:18px 0}.list li{padding:13px 0;border-bottom:1px solid #E8D9C4;display:flex;gap:12px}.list b{color:var(--wine)}
+.cta{background:var(--wine);color:#FFF6E8;border-radius:32px;padding:42px 28px;text-align:center}.cta p{color:#F3DFC2;max-width:36rem;margin-inline:auto}
+.cta .btn{background:#FFF6E8;color:var(--wine);border-color:#FFF6E8}
+footer{padding:34px 0 46px;color:var(--mut);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(min-width:820px){.links{display:flex}.hero{grid-template-columns:1.05fr .95fr;padding-top:76px}.bento{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header><div class="wrap nav"><div class="brand">Linda Sonnett Carlson<small>Author · Louisville, Colorado</small></div>
+<nav class="links" aria-label="Four pages"><a href="#home">Home</a><a href="#book">The Book</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#contact">Start a conversation</a></div></header>
+<main id="home"><div class="wrap hero">
+<div><p class="eyebrow">A new book website · Four pages</p>
+<h1>A book deserves a home that feels like the story.</h1>
+<p class="lede">A creative, professional four-page site built around your book and the reader who finds it — nothing extra, nothing missing.</p>
+<div class="actions"><a class="btn" href="#pages">See the four pages</a><a class="btn ghost" href="#contact">Tell us about the book</a></div></div>
+<div class="bookstage" role="img" aria-label="Placeholder book cover for your book title by Linda Sonnett Carlson">
+<div class="book"><div><div class="rule"></div><h3>Your Book Title</h3><p>Your cover art drops straight in here.</p></div><p class="author">Linda Sonnett Carlson</p></div></div>
+</div>
+
+<section id="pages"><div class="wrap reveal"><p class="kicker">Exactly four pages</p><h2>Everything a reader needs. Nothing they don't.</h2>
+<div class="bento">
+<article class="cell"><span class="num">01</span><h3>Home</h3><p>The first impression — cover, title, and the feeling of the book in ten seconds.</p></article>
+<article class="cell"><span class="num">02</span><h3>The Book</h3><p>Synopsis, chapters and themes, and where readers can find it when you're ready.</p></article>
+<article class="cell"><span class="num">03</span><h3>About</h3><p>Your story as the author, in your own voice, with a photo that feels like you.</p></article>
+<article class="cell"><span class="num">04</span><h3>Contact</h3><p>Reader messages, speaking and media enquiries — one calm, clear doorway.</p></article>
+</div></div></section>
+
+<section id="book"><div class="wrap split reveal"><div><p class="kicker">Inside the book</p><h2>Let the pages do the persuading.</h2>
+<p class="lede">Your synopsis goes here, written to make a reader curious — not sold to.</p>
+<ul class="list"><li><b>Chapters</b><span>Your chapter or theme list, swapped in cleanly.</span></li>
+<li><b>Praise</b><span>Real endorsements live here when you have them.</span></li>
+<li><b>Excerpt</b><span>A short opening passage, if you'd like readers to taste the voice.</span></li></ul></div>
+<div class="photo">Your author photo here</div></div></section>
+
+<section id="about"><div class="wrap reveal"><p class="kicker">Creative, not costly</p><h2>Professional, without paying for more than you need.</h2>
+<div class="bento">
+<article class="cell"><h3>Four focused pages</h3><p>Designed properly, built simply — no unnecessary extras inflating the cost.</p></article>
+<article class="cell"><h3>Guidance included</h3><p>Not sure about maintenance? You'll know exactly what needs doing, and what doesn't.</p></article>
+<article class="cell"><h3>Easy to update</h3><p>Swap the cover, text and photo yourself as the book's life unfolds.</p></article>
+<article class="cell"><h3>Room to grow</h3><p>Events, a second book, a newsletter — added later only if you want them.</p></article>
+</div></div></section>
+
+<section id="contact"><div class="wrap reveal"><div class="cta"><h2>What should a reader feel in the first ten seconds?</h2>
+<p>Tell us that one feeling, and the whole site can be shaped around it.</p>
+<a class="btn" href="#home">Start the conversation</a></div></div></section>
+</main>
+<footer class="wrap"><span>Linda Sonnett Carlson · Louisville, Colorado</span><span>Home · The Book · About · Contact</span></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>
