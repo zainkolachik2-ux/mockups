@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Cause — Shop &amp; Give Concept</title>
+<style>
+:root{--cream:#faf5ec;--ink:#1d2b22;--green:#1f4d36;--clay:#c96f3b;--amber:#e9b44c;--card:#fffdf8;--mut:#5c6a60}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.05;margin:0}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.bar{position:sticky;top:0;background:rgba(250,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e7dcc8;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bottom:14px}
+.logo{font-family:Georgia,serif;font-size:1.35rem;font-weight:700}.logo span{color:var(--clay)}
+nav{margin-left:auto;display:flex;gap:16px;font-size:.95rem}nav a{text-decoration:none}
+.cart{background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 16px;min-height:44px}
+.cart b{display:inline-block;min-width:22px}.pulse{animation:p .35s}@keyframes p{40%{transform:scale(1.25)}}
+.hero{padding:64px 0 40px;display:grid;gap:34px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--clay)}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);max-width:11ch}
+.lede{font-size:1.15rem;color:var(--mut);max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{border-radius:999px;padding:14px 22px;min-height:48px;border:2px solid var(--green);text-decoration:none;font-weight:700;display:inline-flex;align-items:center}
+.btn.solid{background:var(--green);color:#fff}.btn.ghost{background:transparent;color:var(--green)}
+.visuals{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.tile{border-radius:22px;padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile.big{grid-row:span 2;min-height:354px;background:linear-gradient(160deg,#2c6a4a,#173d29);color:#fff}
+.tile.amber{background:var(--amber)}.tile.clay{background:var(--clay);color:#fff}
+.tile small{opacity:.85}.tile strong{font-family:Georgia,serif;font-size:1.5rem}
+section{padding:44px 0}h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:10px}
+.sub{color:var(--mut);max-width:58ch}
+.grid{display:grid;gap:14px;margin-top:24px}
+.card{background:var(--card);border:1px solid #eadfc9;border-radius:20px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(29,43,34,.12)}
+.ph{height:130px;border-radius:14px;background:linear-gradient(140deg,#e8dcc3,#d9c49a);display:grid;place-items:center;color:#7a6a4a;font-size:.85rem;margin-bottom:14px;text-align:center;padding:10px}
+.price{color:var(--mut);font-size:.9rem}
+.add{margin-top:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;min-height:44px}
+.give{background:var(--green);color:#fff;border-radius:28px;padding:34px 24px}
+.give .sub{color:#cfe0d4}
+.toggle{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px;margin:18px 0}
+.toggle button{border:0;background:transparent;color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--green)}
+.amount{display:flex;gap:10px;flex-wrap:wrap}.amount input{flex:1;min-width:180px;border-radius:14px;border:0;padding:14px;font:inherit}
+.amount .btn{border-color:var(--amber);background:var(--amber);color:var(--ink)}
+.chat{background:var(--card);border:1px solid #eadfc9;border-radius:24px;padding:22px;margin-top:24px}
+.bubble{background:#eef3ec;border-radius:16px;padding:14px 16px;margin:10px 0;max-width:85%}
+.bubble.me{margin-left:auto;background:var(--green);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
+.strip{display:grid;gap:14px}.strip .card strong{font-family:Georgia,serif;font-size:1.2rem}
+footer{padding:50px 0 90px;text-align:center}footer h2{max-width:20ch;margin:auto}
+.sticky{position:fixed;left:16px;right:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:14px 20px;display:none;justify-content:space-between;align-items:center;box-shadow:0 16px 36px rgba(0,0,0,.25);z-index:6}
+.sticky.show{display:flex}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.reveal.in{opacity:1;transform:none}
+@media(min-width:760px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}.grid{grid-template-columns:repeat(3,1fr)}.strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header class="bar"><div class="wrap"><div class="logo">Your <span>Cause</span></div>
+<nav><a href="#shop">Shop</a><a href="#give">Give</a><a href="#impact">Impact</a><a href="#ask">Ask</a></nav>
+<button class="cart" aria-label="Cart">Cart · <b id="count">0</b></button></div></header>
+
+<main class="wrap">
+<div class="hero">
+<div><p class="eyebrow">Smyrna, Tennessee · Concept</p>
+<h1>Buy something good. Do something good.</h1>
+<p class="lede">A shop and a giving page in one breath — so supporting your cause feels as easy as choosing something you love. Your real products, photos and story drop straight in.</p>
+<div class="ctas"><a class="btn solid" href="#shop">Shop the collection</a><a class="btn ghost" href="#give">Give instead</a></div></div>
+<div class="visuals" aria-hidden="true">
+<div class="tile big"><small>Your hero photo here</small><strong>The people behind the cause</strong></div>
+<div class="tile amber"><small>Shop</small><strong>Things worth owning</strong></div>
+<div class="tile clay"><small>Give</small><strong>Any amount, your choice</strong></div>
+</div></div>
+
+<section id="shop" class="reveal"><h2>The collection</h2>
+<p class="sub">Placeholder products for now — your real items, photos and prices swap in without changing the feel.</p>
+<div class="grid" id="products"></div></section>
+
+<section id="give" class="reveal"><div class="give">
+<h2>Or simply give</h2><p class="sub">No pressure, no guilt. Choose once or monthly, whatever sits right with you.</p>
+<div class="toggle" role="group" aria-label="Giving frequency">
+<button id="once" aria-pressed="true">One time</button><button id="monthly" aria-pressed="false">Monthly</button></div>
+<div class="amount"><input id="amt" inputmode="decimal" placeholder="Your amount" aria-label="Donation amount">
+<button class="btn" id="giveBtn">Give</button></div>
+<p id="giveNote" aria-live="polite"></p></div></section>
+
+<section id="impact" class="reveal"><h2>Where it goes</h2>
+<p class="sub">Your real stories belong here — this space is built for them.</p>
+<div class="grid">
+<div class="card"><div class="ph">Your story photo</div><h3>A story only you can tell</h3><p class="price">Swap in a real moment from your work.</p></div>
+<div class="card"><div class="ph">Your number here</div><h3>Proof, in plain words</h3><p class="price">Your real impact figure, when you're ready to share it.</p></div>
+<div class="card"><div class="ph">Your community photo</div><h3>The people it reaches</h3><p class="price">Faces and names you have permission to share.</p></div>
+</div></section>
+
+<section id="ask" class="reveal"><h2>Questions? Just ask</h2>
+<p class="sub">A friendly helper for the easy questions — and a real human for everything else.</p>
+<div class="chat"><div id="log"><div class="bubble">Hi there. Ask me about shopping, giving, or how this all works.</div></div>
+<div class="chips">
+<button class="chip" data-q="How does giving work?">How does giving work?</button>
+<button class="chip" data-q="Where does the money go?">Where does the money go?</button>
+<button class="chip" data-q="Can I talk to a person?">Can I talk to a person?</button>
+</div></div></section>
+
+<section class="reveal"><div class="strip">
+<div class="card"><strong>Kept fresh for you</strong><p class="price">Products and stories swapped as things change — maintenance handled.</p></div>
+<div class="card"><strong>Easy on every phone</strong><p class="price">Most supporters will meet you on mobile first.</p></div>
+<div class="card"><strong>Ready within your month</strong><p class="price">A calm build, shaped around your real content.</p></div>
+</div></section>
+
+<footer><h2>What would you put in the shop first?</h2>
+<p class="sub" style="margin:14px auto">Tell us that one thing, and the rest of the site shapes itself around it.</p></footer>
+</main>
+<div class="sticky" id="sticky"><span><b id="stickyCount">0</b> in your cart</span><span>Checkout placeholder</span></div>
+<script>
+const products=[['Product one','Your best seller here'],['Product two','A supporter favourite'],['Product three','Something seasonal']];
+const grid=document.getElementById('products');let n=0;
+products.forEach(p=>{const d=document.createElement('div');d.className='card';
+d.innerHTML='<div class="ph">Your product photo</div><h3>'+p[0]+'</h3><p class="price">'+p[1]+' · Your price here</p>';
+const b=document.createElement('button');b.className='add';b.textContent='Add to cart';
+b.onclick=()=>{n++;const c=document.getElementById('count');c.textContent=n;c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');
+document.getElementById('stickyCount').textContent=n;document.getElementById('sticky').classList.add('show');b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to cart',1200)};
+d.appendChild(b);grid.appendChild(d)});
+const once=document.getElementById('once'),monthly=document.getElementById('monthly');let freq='one time';
+function setFreq(f){freq=f;once.setAttribute('aria-pressed',f==='one time');monthly.setAttribute('aria-pressed',f==='monthly')}
+once.onclick=()=>setFreq('one time');monthly.onclick=()=>setFreq('monthly');
+document.getElementById('giveBtn').onclick=()=>{const v=document.getElementById('amt').value.trim();
+document.getElementById('giveNote').textContent=v?('Thank you — a '+freq+' gift of '+v+' would start here in the real site.'):'Choose an amount that feels right — there is no wrong one.'};
+const answers={'How does giving work?':'Pick one time or monthly, choose your amount, and you are done in under a minute.','Where does the money go?':'That answer belongs to the organisation — their real story and numbers will live right here.','Can I talk to a person?':'Of course. Anything I cannot answer goes straight to a real human on the team.'};
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{const log=document.getElementById('log');
+log.innerHTML+='<div class="bubble me">'+ch.dataset.q+'</div><div class="bubble">'+answers[ch.dataset.q]+'</div>'});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
