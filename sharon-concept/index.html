@@ -1,127 +1,69 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Business Name — Fort Collins, Colorado</title>
-<meta name="description" content="A refreshed website concept for a small retail and hospitality business in Fort Collins, Colorado.">
-<style>
-:root{--cream:#FBF6EE;--ink:#1E2A24;--green:#234237;--clay:#B85A35;--sage:#A8BFA5;--sand:#F1E6D6;--card:#FFFDF8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
-a{color:inherit}:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-header{position:sticky;top:0;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid #E7DAC6;z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
-.brand small{display:block;font-family:inherit;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#5A6B60;font-weight:600}
-.links{display:none;gap:26px;font-weight:600;font-size:.95rem}
-.links a{text-decoration:none}.links a:hover{color:var(--clay)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--green);color:#FFF8EC;font-weight:700;text-decoration:none;border:2px solid var(--green);transition:transform .18s ease,background .18s ease}
-.btn:hover{background:#183128;transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;color:var(--green)}
-.hero{padding:56px 0 40px;display:grid;gap:36px}
-.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--clay);margin:0 0 14px}
-h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em;line-height:1.04;margin:0}
-h1{font-size:clamp(2.6rem,9vw,4.8rem);max-width:11ch}
-h2{font-size:clamp(1.9rem,6vw,3rem)}
-.lede{font-size:1.13rem;color:#3E4F45;max-width:34rem;margin:20px 0 28px}
-.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.quiet{font-weight:700;color:var(--green);text-underline-offset:4px}
-.visual{position:relative;min-height:380px;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#E9C9A8,#C96F4A 55%,#8C4A2F);box-shadow:0 24px 50px rgba(60,40,20,.18)}
-.visual::before{content:"";position:absolute;inset:auto -10% -35% -10%;height:75%;background:radial-gradient(ellipse at center,#F7E8D2 0 45%,transparent 46%)}
-.arch{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:min(62%,300px);aspect-ratio:3/4;border-radius:999px 999px 24px 24px;background:linear-gradient(180deg,#FFF6E6,#EAD9BE);display:grid;place-items:center;text-align:center;padding:24px;color:#6B4A2F;font-weight:700}
-.arch span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
-.sun{position:absolute;right:12%;top:12%;width:74px;height:74px;border-radius:50%;background:#F6C177;opacity:.9}
-.leaf{position:absolute;left:8%;bottom:10%;width:110px;height:110px;border-radius:0 60% 0 60%;background:var(--sage);transform:rotate(-18deg);opacity:.85}
-.strip{display:grid;gap:12px;padding:8px 0 44px}
-.strip div{background:var(--card);border:1px solid #E7DAC6;border-radius:18px;padding:16px 18px;font-weight:650}
-.strip b{color:var(--green)}
-section{padding:44px 0}
-.bento{display:grid;gap:16px;margin-top:28px}
-.cell{background:var(--card);border:1px solid #E7DAC6;border-radius:26px;padding:26px;transition:transform .2s ease,box-shadow .2s ease}
-.cell:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(60,40,20,.10)}
-.cell h3{margin:0 0 10px;font-size:1.25rem}
-.cell p{margin:0;color:#43564A}
-.cell.visit{background:var(--green);color:#FFF3DF;border-color:var(--green)}
-.cell.visit p{color:#DCE8DA}
-.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:12px}
-.visit .tag{color:#F0B48C}
-.cards{display:grid;gap:16px;margin-top:28px}
-.card{background:var(--sand);border-radius:26px;padding:26px}
-.card h3{margin:0 0 8px}.card p{margin:0;color:#43564A}
-.cta{background:var(--green);color:#FFF6E6;border-radius:32px;padding:40px 28px;text-align:left}
-.cta p{color:#DCE8DA;max-width:36rem}
-.cta .btn{background:#F6C177;border-color:#F6C177;color:#2A1D10}
-footer{padding:36px 0 48px;color:#5A6B60;font-size:.95rem}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media(min-width:760px){
-.links{display:flex}
-.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:76px}
-.strip{grid-template-columns:repeat(3,1fr)}
-.bento{grid-template-columns:repeat(4,1fr)}
-.cell.visit{grid-column:span 2}.cell.story{grid-column:span 2}
-.cards{grid-template-columns:repeat(3,1fr)}
-.cta{padding:56px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<div class="brand">Your Business Name<small>Fort Collins, Colorado</small></div>
-<nav class="links" aria-label="Main"><a href="#visit">Visit</a><a href="#story">Story</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="#contact">Plan a visit</a>
-</div></header>
-<main class="wrap">
-<div class="hero">
-<div class="reveal">
-<p class="eyebrow">Retail &amp; hospitality · Fort Collins</p>
-<h1>A small place, made to feel personal.</h1>
-<p class="lede">A refreshed home for your business online — warm, clear, and easy to keep up to date, so the website finally feels like walking through your door.</p>
-<div class="actions"><a class="btn" href="#visit">See the refresh</a><a class="quiet" href="#contact">Tell us what you'd change</a></div>
-</div>
-<div class="visual reveal" role="img" aria-label="Placeholder for your best photo of the business">
-<div class="sun"></div><div class="arch"><div><span>Your photo here</span><br>The space, the shelves,<br>the welcome.</div></div><div class="leaf"></div>
-</div>
-</div>
-<div class="strip reveal">
-<div><b>Fort Collins, Colorado</b><br>Local and easy to find</div>
-<div><b>Small team</b><br>Personal service, front and center</div>
-<div><b>Refreshed WordPress</b><br>Simple to update, no rebuild</div>
-</div>
-<section id="visit" class="reveal">
-<p class="eyebrow">Everything in one calm place</p>
-<h2>What visitors need, without the digging.</h2>
-<div class="bento">
-<article class="cell visit"><span class="tag">Visit</span><h3>Come by and say hello</h3><p>Your address and directions sit here, one tap from the homepage — no hunting through old pages.</p></article>
-<article class="cell"><span class="tag">What we offer</span><h3>Your categories here</h3><p>Swap in the real shelves, services, or menu — the layout is ready for them.</p></article>
-<article class="cell"><span class="tag">Good to know</span><h3>Hours, clearly</h3><p>Your opening hours placeholder, kept current in seconds.</p></article>
-<article class="cell story" id="story"><span class="tag">Our story</span><h3>Your story here</h3><p>A few honest lines about how this place started and why people keep coming back. This is the part a template can't write — and the part visitors remember.</p></article>
-<article class="cell"><span class="tag">Questions</span><h3>Ask us anything</h3><p>A simple contact path for the questions people actually ask.</p></article>
-<article class="cell"><span class="tag">Updates</span><h3>Fresh, not fussy</h3><p>Seasonal notes and news, added when you have them.</p></article>
-</div>
-</section>
-<section class="reveal">
-<p class="eyebrow">Easy to keep fresh</p>
-<h2>Updated by you, guided by us.</h2>
-<div class="cards">
-<article class="card"><h3>Change it yourself</h3><p>Text, photos, and hours you can edit without calling anyone.</p></article>
-<article class="card"><h3>Guidance included</h3><p>Not sure what maintenance you need? We walk through it together, plainly.</p></article>
-<article class="card"><h3>No rebuild needed</h3><p>Your current WordPress, refreshed — respectful of the budget you set.</p></article>
-</div>
-</section>
-<section id="contact" class="reveal"><div class="cta">
-<h2>What would you change first?</h2>
-<p>Tell us the one thing on your current site that bothers you most. That answer shapes the refresh — your call, start to finish.</p>
-<a class="btn" href="mailto:?subject=Website%20refresh">Start the conversation</a>
-</div></section>
-</main>
-<footer><div class="wrap">Your Business Name · Fort Collins, Colorado · Concept mockup — your real name, photos, and details drop straight in.</div></footer>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Business — Fort Collins</title><meta name="description" content="Your Business — Fort Collins"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf6ef;--ink:#22301f;--mut:#5c6656;--acc:#b45f3f;--card:#fffdf8;--line:#e7dccb;--dark:#22301f--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}h1,h2,h3{font-family:var(--serif,Georgia,serif);line-height:1.02;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,7vw,5.6rem)}h2{font-size:clamp(2rem,4.5vw,3.6rem)}h3{font-size:1.35rem}
+.wrap{width:min(1180px,92%);margin:auto}section{padding:clamp(3.5rem,8vw,7rem) 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:800;color:var(--acc)}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);max-width:38rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:#fff;padding:.95rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;min-height:48px;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;gap:1rem}.logo{font-family:var(--serif,Georgia,serif);font-weight:800;font-size:1.25rem}
+.links{display:flex;gap:1.6rem}.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+@media(max-width:760px){.links{display:none}}
+.hero{padding:clamp(3rem,7vw,6rem) 0}.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.ph{border-radius:28px;overflow:hidden;position:relative;box-shadow:0 30px 60px rgba(20,15,5,.22)}
+.ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.05)}.ph.wide img{aspect-ratio:16/10}
+.badge{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.92);color:#1c1a17;padding:.7rem 1rem;border-radius:16px;font-weight:700;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.8rem;transition:.3s}.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.12)}
+.card .num{font-family:var(--serif,Georgia,serif);font-size:2.2rem;color:var(--acc)}
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem}.gal .ph img{aspect-ratio:3/4}.gal .ph:first-child img{aspect-ratio:auto;height:100%}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal .ph:first-child{grid-column:1/-1}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{border-top:2px solid var(--acc);padding-top:1rem}
+.cta{background:var(--dark);color:#fff;border-radius:36px;padding:clamp(2.5rem,6vw,4.5rem)}
+.cta .lead{color:rgba(255,255,255,.78)}
+footer{padding:3rem 0;border-top:1px solid var(--line);color:var(--mut);font-size:.95rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:.9rem 0;font-family:var(--serif,Georgia,serif);font-size:1.2rem}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.phone{width:min(330px,86vw);margin:auto;background:#111;border-radius:44px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.screen{background:var(--card);border-radius:34px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.screen img{height:210px;width:100%;object-fit:cover}.scr{padding:1.2rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:.55rem 1rem;border-radius:999px;cursor:pointer;font-weight:700;min-height:44px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.prod img{height:190px;width:100%;object-fit:cover}.prod .in{padding:1.2rem}
+input,textarea{width:100%;padding:.95rem 1rem;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+label{font-weight:700;font-size:.9rem;display:block;margin:.9rem 0 .35rem}
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}summary{cursor:pointer;font-weight:800;font-family:var(--serif,Georgia,serif);font-size:1.15rem}
+</style></head><body>
+<nav><div class="wrap navin"><div class="logo">Your Business</div><div class="links"><a href="#visit">Visit</a><a href="#offer">Offer</a><a href="#story">Story</a><a href="#gallery">Gallery</a></div><a class="btn" href="#contact">Say hello</a></div></nav>
+
+<header class="hero"><div class="wrap grid2"><div><p class="eyebrow">Retail & hospitality · Fort Collins, Colorado</p>
+<h1>A small place,<br><em>made to feel</em><br>personal.</h1><p class="lead">Warm shelves, a real welcome, and a website that finally feels like walking through your door — refreshed on your current WordPress, no rebuild needed.</p>
+<p><a class="btn" href="#visit">Plan your visit</a> <a class="btn ghost" href="#story">Our story</a></p></div>
+<figure class="ph" style="margin:0;border-radius:200px 200px 28px 28px"><img src="https://designasiamagazine.com/wp-content/uploads/2025/11/download-28-687x1024.jpg" alt="Warm wooden shelves inside a small retail shop"><figcaption class="badge">Fort Collins · small team, personal service</figcaption></figure></div></header>
+<div class="marquee"><div>Visit us ✦ Fresh shelves ✦ Local & easy to find ✦ Updated by you, guided by us ✦ Visit us ✦ Fresh shelves ✦ Local & easy to find ✦ Updated by you, guided by us ✦&nbsp;</div></div>
+<section id="offer"><div class="wrap"><p class="eyebrow">What we offer</p><h2>Everything visitors need,<br>without the digging.</h2><br><div class="cards"><article class="card reveal"><div class="num">01</div><h3>Come by & say hello</h3><p>Address and directions one tap from the homepage — no hunting through old pages.</p></article><article class="card reveal"><div class="num">02</div><h3>Your categories, beautifully</h3><p>Real shelves, services or menu drop into this layout, ready for photos.</p></article><article class="card reveal"><div class="num">03</div><h3>Hours, clearly</h3><p>Opening hours kept current in seconds, right where people look first.</p></article></div></div></section>
+<section id="story" style="background:#f1e8d8"><div class="wrap grid2"><figure class="ph wide" style="margin:0"><img src="https://designasiamagazine.com/wp-content/uploads/2025/11/download-22-687x1024.jpg" alt="Rustic shop interior with jars and dried flowers" loading="lazy"></figure>
+<div class="reveal"><p class="eyebrow">Our story</p><h2>The part a template can't write.</h2><p class="lead">A few honest lines about how this place started and why people keep coming back. That is the part visitors remember — and it sits here, front and center.</p>
+<p><strong>Easy to keep fresh:</strong> text, photos and hours you can edit yourself, with guidance included. Not sure what maintenance you need? We walk through it together, plainly.</p></div></div></section>
+<section id="gallery"><div class="wrap"><p class="eyebrow">Inside the shop</p><h2>Look around.</h2><br><div class="gal reveal"><figure class="ph" style="margin:0"><img src="https://designasiamagazine.com/wp-content/uploads/2025/11/download-28-687x1024.jpg" alt="Wooden retail shelves with packaged goods" loading="lazy"></figure><figure class="ph" style="margin:0"><img src="https://designasiamagazine.com/wp-content/uploads/2025/11/download-22-687x1024.jpg" alt="Shop counter with jars and flowers" loading="lazy"></figure><figure class="ph" style="margin:0"><img src="https://designasiamagazine.com/wp-content/uploads/2025/11/download-19-687x1024.jpg" alt="Warm retail interior shelving" loading="lazy"></figure></div></div></section>
+<section id="visit"><div class="wrap"><p class="eyebrow">Visit</p><h2>What would you change first?</h2><br><div class="steps"><div class="step reveal"><p class="eyebrow">Step 1</p><h3>Tell us</h3><p>The one thing on your current site that bothers you most.</p></div><div class="step reveal"><p class="eyebrow">Step 2</p><h3>We refresh</h3><p>Your WordPress, reshaped around that answer.</p></div><div class="step reveal"><p class="eyebrow">Step 3</p><h3>You update</h3><p>Photos, hours and news in minutes.</p></div><div class="step reveal"><p class="eyebrow">Step 4</p><h3>Visitors feel it</h3><p>A site that feels like your door opening.</p></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="cta reveal"><p class="eyebrow">Next step</p><h2>Start the conversation.</h2><p class="lead">Tell us the one thing you'd change first — that answer shapes the refresh, your call start to finish.</p><form style="max-width:520px;margin-top:1.5rem"><label>Your name<input required autocomplete="name"></label><label>Email<input type="email" required autocomplete="email"></label><label>Message<textarea rows="3"></textarea></label><p><button class="btn">Send message</button></p></form></div></div></section>
+<footer><div class="wrap foot"><div><div class="logo">Your Business</div><p>Concept preview — real name, photos and details drop straight in.</p></div><div>Visit · Offer · Story · Gallery</div><div>© Concept</div></div></footer><script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
-</body>
-</html>
+document.querySelectorAll('[data-tabs]').forEach(g=>{g.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');const t=document.getElementById(g.dataset.tabs);if(t)t.textContent=b.dataset.text||b.textContent})});
+let cart=0;document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart++;document.querySelectorAll('[data-cart]').forEach(c=>c.textContent='Cart \u00b7 '+cart);b.textContent='Added \u2713';setTimeout(()=>b.textContent='Add to cart',1400)});
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.innerHTML='<h3>Thank you.</h3><p>Your message is ready to send once real contact details are connected.</p>'});
+</script></body></html>

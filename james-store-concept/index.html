@@ -1,131 +1,73 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Cause — Shop &amp; Give Concept</title>
-<style>
-:root{--cream:#faf5ec;--ink:#1d2b22;--green:#1f4d36;--clay:#c96f3b;--amber:#e9b44c;--card:#fffdf8;--mut:#5c6a60}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.05;margin:0}
-a{color:inherit}button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-.bar{position:sticky;top:0;background:rgba(250,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e7dcc8;z-index:5}
-.bar .wrap{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bottom:14px}
-.logo{font-family:Georgia,serif;font-size:1.35rem;font-weight:700}.logo span{color:var(--clay)}
-nav{margin-left:auto;display:flex;gap:16px;font-size:.95rem}nav a{text-decoration:none}
-.cart{background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 16px;min-height:44px}
-.cart b{display:inline-block;min-width:22px}.pulse{animation:p .35s}@keyframes p{40%{transform:scale(1.25)}}
-.hero{padding:64px 0 40px;display:grid;gap:34px}
-.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--clay)}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);max-width:11ch}
-.lede{font-size:1.15rem;color:var(--mut);max-width:52ch}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{border-radius:999px;padding:14px 22px;min-height:48px;border:2px solid var(--green);text-decoration:none;font-weight:700;display:inline-flex;align-items:center}
-.btn.solid{background:var(--green);color:#fff}.btn.ghost{background:transparent;color:var(--green)}
-.visuals{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
-.tile{border-radius:22px;padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
-.tile.big{grid-row:span 2;min-height:354px;background:linear-gradient(160deg,#2c6a4a,#173d29);color:#fff}
-.tile.amber{background:var(--amber)}.tile.clay{background:var(--clay);color:#fff}
-.tile small{opacity:.85}.tile strong{font-family:Georgia,serif;font-size:1.5rem}
-section{padding:44px 0}h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:10px}
-.sub{color:var(--mut);max-width:58ch}
-.grid{display:grid;gap:14px;margin-top:24px}
-.card{background:var(--card);border:1px solid #eadfc9;border-radius:20px;padding:20px;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(29,43,34,.12)}
-.ph{height:130px;border-radius:14px;background:linear-gradient(140deg,#e8dcc3,#d9c49a);display:grid;place-items:center;color:#7a6a4a;font-size:.85rem;margin-bottom:14px;text-align:center;padding:10px}
-.price{color:var(--mut);font-size:.9rem}
-.add{margin-top:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;min-height:44px}
-.give{background:var(--green);color:#fff;border-radius:28px;padding:34px 24px}
-.give .sub{color:#cfe0d4}
-.toggle{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px;margin:18px 0}
-.toggle button{border:0;background:transparent;color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
-.toggle button[aria-pressed=true]{background:#fff;color:var(--green)}
-.amount{display:flex;gap:10px;flex-wrap:wrap}.amount input{flex:1;min-width:180px;border-radius:14px;border:0;padding:14px;font:inherit}
-.amount .btn{border-color:var(--amber);background:var(--amber);color:var(--ink)}
-.chat{background:var(--card);border:1px solid #eadfc9;border-radius:24px;padding:22px;margin-top:24px}
-.bubble{background:#eef3ec;border-radius:16px;padding:14px 16px;margin:10px 0;max-width:85%}
-.bubble.me{margin-left:auto;background:var(--green);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.chip{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
-.strip{display:grid;gap:14px}.strip .card strong{font-family:Georgia,serif;font-size:1.2rem}
-footer{padding:50px 0 90px;text-align:center}footer h2{max-width:20ch;margin:auto}
-.sticky{position:fixed;left:16px;right:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:14px 20px;display:none;justify-content:space-between;align-items:center;box-shadow:0 16px 36px rgba(0,0,0,.25);z-index:6}
-.sticky.show{display:flex}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.reveal.in{opacity:1;transform:none}
-@media(min-width:760px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}.grid{grid-template-columns:repeat(3,1fr)}.strip{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){nav{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Non-profit Store — Smyrna, TN</title><meta name="description" content="Non-profit Store — Smyrna, TN"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf5ec;--ink:#20301f;--mut:#5f6d5c;--acc:#c65a2e;--card:#fffdf7;--line:#e8dbc6;--dark:#20301f--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}h1,h2,h3{font-family:var(--serif,Georgia,serif);line-height:1.02;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,7vw,5.6rem)}h2{font-size:clamp(2rem,4.5vw,3.6rem)}h3{font-size:1.35rem}
+.wrap{width:min(1180px,92%);margin:auto}section{padding:clamp(3.5rem,8vw,7rem) 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:800;color:var(--acc)}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);max-width:38rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:#fff;padding:.95rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;min-height:48px;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;gap:1rem}.logo{font-family:var(--serif,Georgia,serif);font-weight:800;font-size:1.25rem}
+.links{display:flex;gap:1.6rem}.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+@media(max-width:760px){.links{display:none}}
+.hero{padding:clamp(3rem,7vw,6rem) 0}.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.ph{border-radius:28px;overflow:hidden;position:relative;box-shadow:0 30px 60px rgba(20,15,5,.22)}
+.ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.05)}.ph.wide img{aspect-ratio:16/10}
+.badge{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.92);color:#1c1a17;padding:.7rem 1rem;border-radius:16px;font-weight:700;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.8rem;transition:.3s}.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.12)}
+.card .num{font-family:var(--serif,Georgia,serif);font-size:2.2rem;color:var(--acc)}
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem}.gal .ph img{aspect-ratio:3/4}.gal .ph:first-child img{aspect-ratio:auto;height:100%}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal .ph:first-child{grid-column:1/-1}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{border-top:2px solid var(--acc);padding-top:1rem}
+.cta{background:var(--dark);color:#fff;border-radius:36px;padding:clamp(2.5rem,6vw,4.5rem)}
+.cta .lead{color:rgba(255,255,255,.78)}
+footer{padding:3rem 0;border-top:1px solid var(--line);color:var(--mut);font-size:.95rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:.9rem 0;font-family:var(--serif,Georgia,serif);font-size:1.2rem}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.phone{width:min(330px,86vw);margin:auto;background:#111;border-radius:44px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.screen{background:var(--card);border-radius:34px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.screen img{height:210px;width:100%;object-fit:cover}.scr{padding:1.2rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:.55rem 1rem;border-radius:999px;cursor:pointer;font-weight:700;min-height:44px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.prod img{height:190px;width:100%;object-fit:cover}.prod .in{padding:1.2rem}
+input,textarea{width:100%;padding:.95rem 1rem;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+label{font-weight:700;font-size:.9rem;display:block;margin:.9rem 0 .35rem}
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}summary{cursor:pointer;font-weight:800;font-family:var(--serif,Georgia,serif);font-size:1.15rem}
 </style></head><body>
-<header class="bar"><div class="wrap"><div class="logo">Your <span>Cause</span></div>
-<nav><a href="#shop">Shop</a><a href="#give">Give</a><a href="#impact">Impact</a><a href="#ask">Ask</a></nav>
-<button class="cart" aria-label="Cart">Cart · <b id="count">0</b></button></div></header>
+<nav><div class="wrap navin"><div class="logo">GoodWorks Store</div><div class="links"><a href="#shop">Shop</a><a href="#give">Give</a><a href="#impact">Impact</a><a href="#ask">Ask</a></div><a class="btn" href="#contact">Cart · 0</a></div></nav>
 
-<main class="wrap">
-<div class="hero">
-<div><p class="eyebrow">Smyrna, Tennessee · Concept</p>
-<h1>Buy something good. Do something good.</h1>
-<p class="lede">A shop and a giving page in one breath — so supporting your cause feels as easy as choosing something you love. Your real products, photos and story drop straight in.</p>
-<div class="ctas"><a class="btn solid" href="#shop">Shop the collection</a><a class="btn ghost" href="#give">Give instead</a></div></div>
-<div class="visuals" aria-hidden="true">
-<div class="tile big"><small>Your hero photo here</small><strong>The people behind the cause</strong></div>
-<div class="tile amber"><small>Shop</small><strong>Things worth owning</strong></div>
-<div class="tile clay"><small>Give</small><strong>Any amount, your choice</strong></div>
-</div></div>
-
-<section id="shop" class="reveal"><h2>The collection</h2>
-<p class="sub">Placeholder products for now — your real items, photos and prices swap in without changing the feel.</p>
-<div class="grid" id="products"></div></section>
-
-<section id="give" class="reveal"><div class="give">
-<h2>Or simply give</h2><p class="sub">No pressure, no guilt. Choose once or monthly, whatever sits right with you.</p>
-<div class="toggle" role="group" aria-label="Giving frequency">
-<button id="once" aria-pressed="true">One time</button><button id="monthly" aria-pressed="false">Monthly</button></div>
-<div class="amount"><input id="amt" inputmode="decimal" placeholder="Your amount" aria-label="Donation amount">
-<button class="btn" id="giveBtn">Give</button></div>
-<p id="giveNote" aria-live="polite"></p></div></section>
-
-<section id="impact" class="reveal"><h2>Where it goes</h2>
-<p class="sub">Your real stories belong here — this space is built for them.</p>
-<div class="grid">
-<div class="card"><div class="ph">Your story photo</div><h3>A story only you can tell</h3><p class="price">Swap in a real moment from your work.</p></div>
-<div class="card"><div class="ph">Your number here</div><h3>Proof, in plain words</h3><p class="price">Your real impact figure, when you're ready to share it.</p></div>
-<div class="card"><div class="ph">Your community photo</div><h3>The people it reaches</h3><p class="price">Faces and names you have permission to share.</p></div>
-</div></section>
-
-<section id="ask" class="reveal"><h2>Questions? Just ask</h2>
-<p class="sub">A friendly helper for the easy questions — and a real human for everything else.</p>
-<div class="chat"><div id="log"><div class="bubble">Hi there. Ask me about shopping, giving, or how this all works.</div></div>
-<div class="chips">
-<button class="chip" data-q="How does giving work?">How does giving work?</button>
-<button class="chip" data-q="Where does the money go?">Where does the money go?</button>
-<button class="chip" data-q="Can I talk to a person?">Can I talk to a person?</button>
-</div></div></section>
-
-<section class="reveal"><div class="strip">
-<div class="card"><strong>Kept fresh for you</strong><p class="price">Products and stories swapped as things change — maintenance handled.</p></div>
-<div class="card"><strong>Easy on every phone</strong><p class="price">Most supporters will meet you on mobile first.</p></div>
-<div class="card"><strong>Ready within your month</strong><p class="price">A calm build, shaped around your real content.</p></div>
-</div></section>
-
-<footer><h2>What would you put in the shop first?</h2>
-<p class="sub" style="margin:14px auto">Tell us that one thing, and the rest of the site shapes itself around it.</p></footer>
-</main>
-<div class="sticky" id="sticky"><span><b id="stickyCount">0</b> in your cart</span><span>Checkout placeholder</span></div>
-<script>
-const products=[['Product one','Your best seller here'],['Product two','A supporter favourite'],['Product three','Something seasonal']];
-const grid=document.getElementById('products');let n=0;
-products.forEach(p=>{const d=document.createElement('div');d.className='card';
-d.innerHTML='<div class="ph">Your product photo</div><h3>'+p[0]+'</h3><p class="price">'+p[1]+' · Your price here</p>';
-const b=document.createElement('button');b.className='add';b.textContent='Add to cart';
-b.onclick=()=>{n++;const c=document.getElementById('count');c.textContent=n;c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');
-document.getElementById('stickyCount').textContent=n;document.getElementById('sticky').classList.add('show');b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to cart',1200)};
-d.appendChild(b);grid.appendChild(d)});
-const once=document.getElementById('once'),monthly=document.getElementById('monthly');let freq='one time';
-function setFreq(f){freq=f;once.setAttribute('aria-pressed',f==='one time');monthly.setAttribute('aria-pressed',f==='monthly')}
-once.onclick=()=>setFreq('one time');monthly.onclick=()=>setFreq('monthly');
-document.getElementById('giveBtn').onclick=()=>{const v=document.getElementById('amt').value.trim();
-document.getElementById('giveNote').textContent=v?('Thank you — a '+freq+' gift of '+v+' would start here in the real site.'):'Choose an amount that feels right — there is no wrong one.'};
-const answers={'How does giving work?':'Pick one time or monthly, choose your amount, and you are done in under a minute.','Where does the money go?':'That answer belongs to the organisation — their real story and numbers will live right here.','Can I talk to a person?':'Of course. Anything I cannot answer goes straight to a real human on the team.'};
-document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{const log=document.getElementById('log');
-log.innerHTML+='<div class="bubble me">'+ch.dataset.q+'</div><div class="bubble">'+answers[ch.dataset.q]+'</div>'});
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+<header class="hero"><div class="wrap grid2"><div><p class="eyebrow">Non-profit store · Smyrna, Tennessee</p><h1>Buy something good.<br><em>Do something good.</em></h1>
+<p class="lead">A store and a giving page side by side, live within a month — every purchase and every gift moving the same mission.</p>
+<p><a class="btn" href="#shop">Shop</a> <a class="btn ghost" href="#give">Give</a></p><p data-cart style="font-weight:800">Cart · 0</p></div>
+<figure class="ph" style="margin:0"><img src="https://www.stpaulpublishing.com/wp-content/uploads/2024/11/Volunteers.png" alt="Volunteers smiling together in a community store"><figcaption class="badge">People behind the mission</figcaption></figure></div></header>
+<section id="shop"><div class="wrap"><p class="eyebrow">Shop</p><h2>Products that carry the mission.</h2><br><div class="cards"><article class="prod reveal"><img src="https://www.stpaulpublishing.com/wp-content/uploads/2024/11/Volunteers.png" alt="Community shop photography" loading="lazy"><div class="in"><p class="eyebrow">Shop</p><h3>Your product here</h3><p>Real product, photo and price drop in.</p><p><strong>$ —</strong></p><button class="btn" data-add>Add to cart</button></div></article><article class="prod reveal"><img src="https://cdn.prod.website-files.com/5fb71b9a15b6edc39f1a3a3a/5fd31e12e5a98317a3bccd1a_community-1-desktop-p-800.jpeg" alt="Community shop photography" loading="lazy"><div class="in"><p class="eyebrow">Shop</p><h3>Your product here</h3><p>Real product, photo and price drop in.</p><p><strong>$ —</strong></p><button class="btn" data-add>Add to cart</button></div></article><article class="prod reveal"><img src="https://vanpattergroup.com/wp-content/uploads/2025/01/nonprofitblog-800x450.jpg" alt="Community shop photography" loading="lazy"><div class="in"><p class="eyebrow">Shop</p><h3>Your product here</h3><p>Real product, photo and price drop in.</p><p><strong>$ —</strong></p><button class="btn" data-add>Add to cart</button></div></article></div></div></section>
+<section id="give" style="background:#f0e6d4"><div class="wrap grid2"><div class="reveal"><p class="eyebrow">Give</p><h2>Or simply give.</h2>
+<p class="lead">One-time or monthly, with impact shown clearly — no pressure, just a clear path.</p>
+<div class="chips" data-tabs="jnote"><button class="chip on" data-text="One-time gift, confirmed instantly with a thank-you that shows impact.">One-time</button><button class="chip" data-text="Monthly giving keeps the work steady all year.">Monthly</button></div>
+<p id="jnote" style="font-weight:700">One-time gift, confirmed instantly with a thank-you that shows impact.</p></div>
+<figure class="ph" style="margin:0"><img src="https://cdn.prod.website-files.com/5fb71b9a15b6edc39f1a3a3a/5fd31e12e5a98317a3bccd1a_community-1-desktop-p-800.jpeg" alt="Volunteer in a red apron smiling" loading="lazy"></figure></div></section>
+<section id="impact"><div class="wrap"><p class="eyebrow">Impact</p><h2>Where it goes, shown honestly.</h2><br><div class="gal reveal"><figure class="ph" style="margin:0"><img src="https://www.stpaulpublishing.com/wp-content/uploads/2024/11/Volunteers.png" alt="Volunteers in the store" loading="lazy"></figure><figure class="ph" style="margin:0"><img src="https://cdn.prod.website-files.com/5fb71b9a15b6edc39f1a3a3a/5fd31e12e5a98317a3bccd1a_community-1-desktop-p-800.jpeg" alt="Volunteer portrait" loading="lazy"></figure><figure class="ph" style="margin:0"><img src="https://vanpattergroup.com/wp-content/uploads/2025/01/nonprofitblog-800x450.jpg" alt="Community goods table" loading="lazy"></figure></div><br><div class="steps"><div class="step reveal"><p class="eyebrow">Step 1</p><h3>Shop or give</h3><p>Either path, under a minute.</p></div><div class="step reveal"><p class="eyebrow">Step 2</p><h3>We put it to work</h3><p>Mission first, overhead lean.</p></div><div class="step reveal"><p class="eyebrow">Step 3</p><h3>You see it</h3><p>Impact stories, updated regularly.</p></div><div class="step reveal"><p class="eyebrow">Step 4</p><h3>It compounds</h3><p>Supporters who stay, year after year.</p></div></div></div></section>
+<section id="ask"><div class="wrap" style="max-width:780px"><p class="eyebrow">Ask us</p><h2>Questions, answered kindly.</h2>
+<div class="chips" data-tabs="anote"><button class="chip on" data-text="Shipping and pickup options drop in here, with a human one tap away.">Shipping?</button><button class="chip" data-text="Donation receipts and tax details sit here, clearly.">Donation receipts?</button><button class="chip" data-text="Volunteer sign-up lives here — real people reply.">Volunteer?</button></div>
+<p id="anote" style="font-weight:700;margin-top:1rem">Shipping and pickup options drop in here, with a human one tap away.</p>
+<p>Site maintenance is handled for you, so the store stays fresh without eating your week.</p></div></section>
+<section id="contact"><div class="wrap"><div class="cta reveal"><p class="eyebrow">Next step</p><h2>What's the first product you'd put in it?</h2><p class="lead">Tell us that one product and we'll shape the rest of the store around it.</p><form style="max-width:520px;margin-top:1.5rem"><label>Your name<input required autocomplete="name"></label><label>Email<input type="email" required autocomplete="email"></label><label>Message<textarea rows="3"></textarea></label><p><button class="btn">Start the store</button></p></form></div></div></section>
+<footer><div class="wrap foot"><div><div class="logo">GoodWorks Store</div><p>Concept preview — real name, photos and details drop straight in.</p></div><div>Shop · Give · Impact · Ask</div><div>© Concept</div></div></footer><script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-tabs]').forEach(g=>{g.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');const t=document.getElementById(g.dataset.tabs);if(t)t.textContent=b.dataset.text||b.textContent})});
+let cart=0;document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart++;document.querySelectorAll('[data-cart]').forEach(c=>c.textContent='Cart \u00b7 '+cart);b.textContent='Added \u2713';setTimeout(()=>b.textContent='Add to cart',1400)});
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.innerHTML='<h3>Thank you.</h3><p>Your message is ready to send once real contact details are connected.</p>'});
 </script></body></html>
