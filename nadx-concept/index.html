@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NadX — Design Direction | At-Home NAD+ Concept</title>
+<meta name="description" content="Initial design direction for NadX, an at-home NAD+ brand. Sample layout only — products and prices to be confirmed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c; --ink2:#141416; --paper:#f4f4f2; --white:#ffffff; --silver:#c9c9c7; --silver2:#e8e8e6;
+  --accent:#ff4d00; --accent2:#ff2e1f; --teal:#0fb5a6; --grey:#6f6f6c; --line:rgba(11,11,12,.14);
+  --display:'Archivo',sans-serif; --grotesk:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:var(--accent);color:#fff}
+.sample-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--grotesk);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:5px 9px;border:1px solid currentColor;border-radius:99px}
+.sample-tag i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+/* Announcement */
+.announce{background:var(--ink);color:#fff;font-family:var(--grotesk);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:9px 16px;position:relative;z-index:60}
+.announce b{color:var(--accent)}
+.announce span{opacity:.75;margin-left:10px}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(244,244,242,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 28px}
+.logo{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:-.04em;line-height:.9}
+.logo em{font-style:normal;color:var(--accent)}
+.logo small{display:block;font-family:var(--grotesk);font-size:9px;letter-spacing:.42em;font-weight:700;color:var(--grey);margin-top:3px}
+.nav-links{display:flex;gap:28px;font-family:var(--grotesk);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+.nav-links a:hover:after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:16px;background:#fff;transition:.25s}
+.icon-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.cart-btn{position:relative}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.cta-small{background:var(--ink);color:#fff;font-family:var(--grotesk);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;border-radius:99px;transition:.25s}
+.cta-small:hover{background:var(--accent)}
+/* Hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;min-height:92vh;display:flex;flex-direction:column}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media img{width:100%;height:118%;object-fit:cover;opacity:.52;filter:grayscale(35%) contrast(1.08);animation:kenburns 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-2.5%)}}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.55) 52%,rgba(11,11,12,.15) 100%),linear-gradient(0deg,rgba(11,11,12,.9),transparent 55%)}
+.hero-inner{position:relative;z-index:2;max-width:1360px;margin:0 auto;width:100%;padding:72px 28px 40px;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-eyebrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.hero-eyebrow .sample-tag{color:#fff;border-color:rgba(255,255,255,.5)}
+.hero-eyebrow span{font-family:var(--grotesk);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(52px,9.2vw,128px);line-height:.86;letter-spacing:-.045em;text-transform:uppercase}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.hero h1 .accent{color:var(--accent)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
+.hero-sub{max-width:560px;font-size:17px;color:#d8d8d5;margin-top:26px}
+.hero-sub b{color:#fff}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--grotesk);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:17px 28px;border-radius:99px;transition:.25s}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border-top:1px solid rgba(255,255,255,.22)}
+.hero-stats div{flex:1;min-width:160px;padding:20px 22px 4px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:22px}
+.hero-stats div:last-child{border-right:0}
+.hero-stats strong{font-family:var(--display);font-size:34px;font-weight:900;display:block;line-height:1}
+.hero-stats strong em{font-style:normal;color:var(--accent)}
+.hero-stats p{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);margin-top:6px}
+.hero-scroll{position:absolute;right:28px;bottom:28px;z-index:3;font-family:var(--grotesk);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--silver);writing-mode:vertical-rl}
+.fig{position:absolute;z-index:2;font-family:var(--grotesk);font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.55)}
+.fig-1{top:96px;right:32px}.fig-2{top:190px;right:32px;color:var(--teal)}
+/* Marquee */
+.marquee{background:var(--accent);color:#fff;overflow:hidden;padding:13px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:0;animation:scroll 26s linear infinite;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.marquee-track span{padding:0 22px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Layout helpers */
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+section{padding:96px 0}
+.kicker{font-family:var(--grotesk);font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:28px;height:2px;background:var(--accent)}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(36px,5.2vw,68px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase;margin-top:16px}
+h2 .thin{font-weight:500}
+.lede{font-size:17px;color:#3d3d3a;max-width:620px;margin-top:18px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+/* Science */
+.science{background:#fff}
+.science-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;margin-top:48px}
+.science-img{position:relative;border-radius:20px;overflow:hidden}
+.science-img img{width:100%;height:520px;object-fit:cover;filter:grayscale(20%)}
+.science-img .caption{position:absolute;left:16px;bottom:16px;background:rgba(11,11,12,.85);color:#fff;padding:12px 16px;border-radius:12px;font-family:var(--grotesk);font-size:12px;letter-spacing:.06em}
+.science-img .caption b{color:var(--accent)}
+.chart{background:var(--ink);color:#fff;border-radius:20px;padding:32px}
+.chart h3{font-family:var(--display);font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.chart p{font-size:13px;color:#b9b9b5;margin-top:8px}
+.bar-row{margin-top:22px}
+.bar-row label{display:flex;justify-content:space-between;font-family:var(--grotesk);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.bar-row label b{color:#fff}
+.bar{height:14px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--silver);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.in .bar i{width:var(--w)}
+.bar-row.hot .bar i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bar-row.hot label b{color:var(--accent)}
+.chart-note{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;color:#9d9d99;line-height:1.6}
+.chart-note b{color:#fff}
+.science-points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.science-points article{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--paper)}
+.science-points article b{font-family:var(--display);font-size:40px;font-weight:900;color:var(--accent);display:block;line-height:1}
+.science-points h4{font-family:var(--grotesk);font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-top:12px}
+.science-points p{font-size:14px;color:#555550;margin-top:6px}
+/* Shop / kits */
+.shop{background:var(--paper)}
+.shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
+.toggle button{font-family:var(--grotesk);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:11px 18px;border-radius:99px}
+.toggle button.on{background:var(--ink);color:#fff}
+.toggle button small{color:var(--teal);font-weight:700}
+.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.kit{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s;position:relative}
+.kit:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(11,11,12,.14)}
+.kit.featured{border:2px solid var(--ink)}
+.kit-badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--accent);color:#fff;font-family:var(--grotesk);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;border-radius:99px}
+.kit-badge.teal{background:var(--teal)}
+.kit img{width:100%;height:260px;object-fit:cover;filter:grayscale(15%)}
+.kit-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.kit-body h3{font-family:var(--display);font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.kit-body .sub{font-family:var(--grotesk);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+.kit-body p{font-size:14px;color:#555550;margin-top:12px;flex:1}
+.kit-body ul{list-style:none;margin-top:14px;font-size:13px;color:#3d3d3a}
+.kit-body li{padding:6px 0 6px 22px;position:relative;border-top:1px dashed var(--line)}
+.kit-body li:before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:700}
+.price-row{display:flex;align-items:baseline;gap:10px;margin-top:20px}
+.price{font-family:var(--display);font-size:32px;font-weight:900}
+.price small{font-size:14px;color:var(--grey);font-weight:600}
+.save{font-family:var(--grotesk);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.add-btn{margin-top:16px;width:100%;background:var(--ink);color:#fff;font-family:var(--grotesk);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:16px;border-radius:99px;transition:.25s}
+.add-btn:hover{background:var(--accent)}
+.add-btn.added{background:var(--teal)}
+.kit-note{font-size:12px;color:var(--grey);text-align:center;margin-top:18px}
+.shop-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.shop-strip div{border-top:2px solid var(--ink);padding-top:16px}
+.shop-strip b{font-family:var(--grotesk);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.shop-strip p{font-size:13px;color:#555550;margin-top:6px}
+/* Proof */
+.proof{background:var(--ink);color:#fff}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.proof-img{border-radius:20px;overflow:hidden}
+.proof-img img{width:100%;height:480px;object-fit:cover;filter:grayscale(25%)}
+.proof-list{margin-top:32px}
+.proof-list article{display:flex;gap:18px;padding:22px 0;border-top:1px solid rgba(255,255,255,.18)}
+.proof-list article:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.proof-list .num{font-family:var(--display);font-size:26px;font-weight:900;color:var(--accent);min-width:44px}
+.proof-list h4{font-family:var(--grotesk);font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.proof-list p{font-size:14px;color:#b9b9b5;margin-top:5px;max-width:520px}
+.proof-list p b{color:#fff}
+.coa{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.coa span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:9px 14px;font-family:var(--grotesk);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.coa span.teal{border-color:var(--teal);color:#7fe3d8}
+/* How */
+.how{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;counter-reset:step}
+.step{position:relative;border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--paper);overflow:hidden}
+.step:after{content:"0" counter(step);counter-increment:step;position:absolute;right:18px;top:8px;font-family:var(--display);font-size:96px;font-weight:900;color:rgba(11,11,12,.06);line-height:1}
+.step img{width:100%;height:190px;object-fit:cover;border-radius:12px;filter:grayscale(20%);margin-bottom:20px}
+.step h3{font-family:var(--display);font-size:21px;font-weight:800;text-transform:uppercase}
+.step p{font-size:14px;color:#555550;margin-top:8px}
+.step .time{font-family:var(--grotesk);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:14px;display:block}
+/* Compare */
+.compare{background:var(--paper)}
+.table-wrap{overflow-x:auto;margin-top:44px;border:1px solid var(--line);border-radius:20px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:20px 22px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--grotesk);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+th.hl,td.hl{background:var(--ink);color:#fff}
+th.hl{color:var(--accent)}
+td b{font-family:var(--grotesk)}
+tr:last-child td{border-bottom:0}
+.compare-note{font-size:12px;color:var(--grey);margin-top:16px;max-width:760px;line-height:1.6}
+/* Reviews placeholder */
+.reviews{background:#fff}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.review{border:1px dashed #b9b9b5;border-radius:20px;padding:28px;background:var(--paper);min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.review .stars{letter-spacing:4px;color:var(--silver);font-size:18px}
+.review p{font-family:var(--grotesk);font-size:16px;line-height:1.5;margin:16px 0}
+.review small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+/* FAQ */
+.faq{background:var(--paper)}
+.faq-list{max-width:860px;margin-top:44px}
+.faq-item{border-top:1px solid var(--line);background:#fff}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px;font-family:var(--grotesk);font-size:16px;font-weight:700}
+.faq-q span{font-size:22px;color:var(--accent);transition:transform .3s}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 24px 24px;font-size:14px;color:#555550;max-width:720px}
+/* Enquiry */
+.enquiry{background:var(--accent);color:#fff;position:relative;overflow:hidden}
+.enquiry:after{content:"DAILY";position:absolute;right:-20px;bottom:-58px;font-family:var(--display);font-size:220px;font-weight:900;color:rgba(255,255,255,.1);line-height:1;letter-spacing:-.04em}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;position:relative;z-index:2}
+.enquiry h2{color:#fff}
+.enquiry p{color:rgba(255,255,255,.88);margin-top:16px;max-width:480px}
+.news-form{display:flex;gap:10px;margin-top:28px;background:#fff;padding:6px;border-radius:99px;max-width:520px}
+.news-form input{flex:1;border:0;outline:0;padding:12px 16px;font-family:var(--body);font-size:14px;background:transparent;min-width:0}
+.news-form button{background:var(--ink);color:#fff;font-family:var(--grotesk);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:99px}
+.form-msg{font-size:13px;margin-top:12px;min-height:20px}
+.enquiry-links{margin-top:28px;font-family:var(--grotesk);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.enquiry-links a{border-bottom:1px solid #fff;padding-bottom:2px;margin-right:22px}
+/* Footer */
+footer{background:var(--ink);color:#fff;padding:72px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot-grid h5{font-family:var(--grotesk);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--silver);margin-bottom:16px}
+.foot-grid a{display:block;font-size:14px;color:#c9c9c7;padding:5px 0}
+.foot-grid a:hover{color:#fff}
+.foot-logo{font-family:var(--display);font-size:34px;font-weight:900;letter-spacing:-.03em}
+.foot-logo em{font-style:normal;color:var(--accent)}
+.foot-grid p{font-size:13px;color:#9d9d99;margin-top:12px;max-width:320px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:56px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:12px;color:#8a8a86}
+.disclaimer{font-size:11px;color:#77776f;line-height:1.6;margin-top:28px;max-width:900px}
+/* Drawer + search */
+.overlay{position:fixed;inset:0;background:rgba(11,11,12,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);background:#fff;z-index:90;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:var(--display);font-size:20px;font-weight:900;text-transform:uppercase}
+.drawer-body{flex:1;padding:22px;overflow:auto}
+.cart-empty{text-align:center;color:var(--grey);padding:60px 10px;font-size:14px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.cart-item b{font-family:var(--grotesk);font-size:14px;display:block}
+.cart-item span{font-size:13px;color:var(--grey)}
+.drawer-foot{padding:22px;border-top:1px solid var(--line)}
+.drawer-foot .row{display:flex;justify-content:space-between;font-family:var(--grotesk);font-weight:700;margin-bottom:14px}
+.search-panel{position:fixed;top:0;left:0;right:0;background:var(--ink);color:#fff;z-index:90;padding:34px 28px 44px;transform:translateY(-110%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.search-panel.open{transform:none}
+.search-panel .wrap{display:flex;gap:16px;align-items:center}
+.search-panel input{flex:1;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.4);color:#fff;font-family:var(--display);font-size:clamp(24px,4vw,44px);font-weight:800;padding:10px 4px;outline:0}
+.search-panel input::placeholder{color:rgba(255,255,255,.4)}
+.search-panel button{font-family:var(--grotesk);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:var(--ink);color:#fff;font-family:var(--grotesk);font-size:13px;padding:14px 22px;border-radius:99px;z-index:120;transition:transform .4s;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0)}
+
+/* --- Cinematic video-style upgrades --- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:200}
+.hero-media img{animation:none;will-change:transform;transform:scale(1.08)}
+.hero-inner{will-change:transform,opacity}
+.hero h1 .line span{animation-duration:1.05s}
+.hero-ctas .btn{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* Scroll-scrub zoom: frame zooms from wide scene into the product as you scroll */
+.scrub{background:var(--ink);color:#fff;padding:0;overflow:hidden}
+.scrub-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scrub-frame{position:absolute;inset:0;overflow:hidden}
+.scrub-frame img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:grayscale(30%) contrast(1.08);transform:scale(1);will-change:transform}
+.scrub-frame:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(11,11,12,.75) 100%),linear-gradient(0deg,rgba(11,11,12,.85),transparent 50%)}
+.scrub-copy{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 28px}
+.scrub-copy h2{font-size:clamp(44px,8vw,110px);color:#fff}
+.scrub-copy h2 .accent{color:var(--accent)}
+.scrub-copy p{color:#d8d8d5;font-size:17px;max-width:560px;margin:20px auto 0}
+.scrub-steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.scrub-steps span{font-family:var(--grotesk);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:9px 14px}
+.scrub-steps span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* Overwhelming section — echo of the video's '1,319 STORIES TODAY' */
+.overwhelm{background:#fff;overflow:hidden;position:relative}
+.overwhelm h2{font-size:clamp(48px,9vw,130px);line-height:.88}
+.overwhelm h2 .accent{color:var(--accent)}
+.overwhelm .lede{max-width:640px}
+.noise-grid{position:relative;height:460px;margin-top:56px}
+.noise-card{position:absolute;background:var(--ink);color:#fff;border-radius:14px;padding:18px 20px;max-width:250px;box-shadow:0 20px 44px rgba(11,11,12,.22);will-change:transform}
+.noise-card.light{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 16px 36px rgba(11,11,12,.12)}
+.noise-card.accent{background:var(--accent)}
+.noise-card b{font-family:var(--grotesk);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block}
+.noise-card p{font-size:13px;color:rgba(255,255,255,.8);margin-top:6px}
+.noise-card.light p{color:#555550}
+.noise-card:nth-child(1){top:0;left:2%;transform:rotate(-4deg)}
+.noise-card:nth-child(2){top:24px;left:34%;transform:rotate(2deg)}
+.noise-card:nth-child(3){top:0;right:4%;transform:rotate(3deg)}
+.noise-card:nth-child(4){top:170px;left:10%;transform:rotate(3deg)}
+.noise-card:nth-child(5){top:190px;left:44%;transform:rotate(-2deg)}
+.noise-card:nth-child(6){top:160px;right:8%;transform:rotate(-3deg)}
+.noise-card:nth-child(7){top:320px;left:26%;transform:rotate(2deg)}
+.noise-card:nth-child(8){top:330px;right:22%;transform:rotate(-2deg)}
+.overwhelm .answer{margin-top:8px;border-top:2px solid var(--ink);padding-top:28px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.overwhelm .answer b{font-family:var(--display);font-size:clamp(22px,3vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;max-width:640px;line-height:1.05}
+/* Parallax images */
+.px{overflow:hidden}
+.px img{will-change:transform;transform:scale(1.12)}
+/* Second marquee, reversed */
+.marquee.rev{background:var(--ink)}
+.marquee.rev .marquee-track{animation-direction:reverse;animation-duration:32s}
+
+/* Responsive */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .science-grid,.proof-grid,.enquiry-grid{grid-template-columns:1fr;gap:36px}
+  .kit-grid,.steps,.review-grid{grid-template-columns:1fr}
+  .science-points{grid-template-columns:1fr}
+  .shop-strip{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+  .science-img img,.proof-img img{height:340px}
+  .hero-scroll,.fig{display:none}
+  .hero-stats div{padding-right:12px;margin-right:12px}
+}
+@media(max-width:560px){
+  .nav{padding:14px 18px}.wrap{padding:0 18px}
+  .cta-small{display:none}
+  .hero h1{font-size:clamp(38px,12vw,52px)}
+  .foot-grid{grid-template-columns:1fr}
+  .news-form{flex-direction:column;border-radius:20px}
+  .news-form button{width:100%}
+}
+@media(max-width:480px){
+  .nav{padding:12px 16px;gap:12px}
+  .logo{font-size:22px}
+  .icon-btn{width:44px;height:44px}
+  .hero-inner{padding:56px 18px 32px}
+  .hero h1{font-size:clamp(36px,11.5vw,52px)}
+  .hero-sub{font-size:16px}
+  .hero-stats{margin-top:40px}
+  .hero-stats div{flex:1 1 calc(50% - 11px);min-width:0;padding:16px 0 4px;margin-right:0}
+  .hero-stats div:nth-child(2n){border-right:0}
+  .hero-stats strong{font-size:28px}
+  .hero-ctas .btn{flex:1 1 100%;justify-content:center;text-align:center}
+  section{padding:48px 0}
+  h2{font-size:clamp(30px,8.5vw,40px)}
+  .lede{font-size:16px}
+  .shop-strip{grid-template-columns:1fr}
+  .price-row{flex-wrap:wrap;row-gap:4px}
+  .chart{padding:24px 20px}
+  .bar-row label{flex-wrap:wrap;gap:2px 10px}
+  .kit img{height:220px}
+  .science-img img,.proof-img img{height:280px}
+  .step img{height:170px}
+  .faq-q{padding:20px 18px;font-size:15px}
+  .faq-a p{padding:0 18px 20px}
+  .news-form input{font-size:16px}
+  .search-panel input{font-size:clamp(20px,6vw,28px);min-width:0}
+  .toggle button{padding:12px 16px;min-height:44px}
+  .toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center}
+  .enquiry:after{font-size:140px;bottom:-36px}
+  .drawer-head,.drawer-body,.drawer-foot{padding-left:18px;padding-right:18px}
+}
+
+@media(max-width:960px){
+  .noise-grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .noise-card{position:static;transform:none!important;max-width:none}
+}
+@media(max-width:480px){
+  .noise-grid{grid-template-columns:1fr}
+  .scrub-copy h2{font-size:clamp(38px,10vw,52px)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .hero-media img{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="announce">Free UK delivery over £ — &nbsp;·&nbsp; <b>Sample store — prices to be confirmed</b> <span>Design direction, not a live shop</span></div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#top">Nad<em>X</em><small>NADX — SAMPLE</small></a>
+    <div class="nav-links">
+      <a href="#science">Science</a><a href="#shop">Kits</a><a href="#proof">Purity</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">◧<span class="cart-count" id="cartCount">0</span></button>
+      <a class="cta-small" href="#shop">Shop kits</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-media"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2000&auto=format&fit=crop" alt="Laboratory glassware — science-led NAD+ concept"></div>
+  <span class="fig fig-1">FIG. 01 — CELLULAR ENERGY</span>
+  <span class="fig fig-2">FIG. 02 — DAILY / SILVER / MONO</span>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="sample-tag"><i></i>Initial sample — design direction</span><span>At-home NAD+ · UK</span></div>
+    <h1>
+      <span class="line"><span>Your cells</span></span>
+      <span class="line"><span>are <span class="accent">running</span></span></span>
+      <span class="line"><span class="outline">on empty.</span></span>
+    </h1>
+    <p class="hero-sub">NAD+ is the molecule your cells use to make energy. Levels fall as you age — and this concept is built to make topping them up feel <b>simple, clinical and beautiful</b>, not like a clinic visit.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-accent" href="#shop">Shop the kits — £ — →</a>
+      <a class="btn btn-ghost" href="#science">The science ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong><span data-count="65">0</span><em>%</em></strong><p>NAD+ decline, age 30–70*</p></div>
+      <div><strong><span data-count="99.9" data-decimals="1">0</span><em>%</em></strong><p>Purity standard to aim for†</p></div>
+      <div><strong>03</strong><p>Kit options · sample range</p></div>
+      <div><strong>UK</strong><p>At-home · nurse support†</p></div>
+    </div>
+  </div>
+  <span class="hero-scroll">Scroll — Fig. 01 / 03</span>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<span>Third-party tested</span><span>✦</span><span>Certificate of analysis</span><span>✦</span><span>At-home NAD+</span><span>✦</span><span>Pharma-grade standard</span><span>✦</span><span>Daily — silver — mono</span><span>✦</span><span>Third-party tested</span><span>✦</span><span>Certificate of analysis</span><span>✦</span><span>At-home NAD+</span><span>✦</span><span>Pharma-grade standard</span><span>✦</span><span>Daily — silver — mono</span><span>✦</span>
+</div></div>
+
+<!-- SCROLL-SCRUB ZOOM -->
+<section class="scrub" id="scrub" style="height:220vh">
+  <div class="scrub-sticky">
+    <div class="scrub-frame"><img id="scrubImg" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2000&auto=format&fit=crop" alt="Clinical science scene — zooming in to the NadX kit"></div>
+    <div class="scrub-copy">
+      <p class="kicker reveal" style="justify-content:center;color:#fff">The cinematic zoom — scroll to move in</p>
+      <h2 class="reveal">From the noise.<br><span class="accent">To the daily.</span></h2>
+      <p class="reveal">One frame, one zoom, one product. Scroll and the camera moves across the scene — wide lab, closer, closer — until all that is left is the kit in your hand. That is the whole idea.</p>
+      <div class="scrub-steps"><span class="on">01 · Wide</span><span>02 · Closer</span><span>03 · The kit</span></div>
+      <p class="reveal" style="font-size:12px;color:#9d9d99;margin-top:22px">Sample scene image only. Product and packaging to be confirmed with Daniel.</p>
+    </div>
+  </div>
+</section>
+<div class="marquee rev" aria-hidden="true"><div class="marquee-track">
+<span>NadX</span><span>✦</span><span>Daily — silver — mono</span><span>✦</span><span>Black · White · Silver</span><span>✦</span><span>Orange — one loud accent</span><span>✦</span><span>NadX</span><span>✦</span><span>Daily — silver — mono</span><span>✦</span><span>Black · White · Silver</span><span>✦</span><span>Orange — one loud accent</span><span>✦</span>
+</div></div>
+
+<!-- SCIENCE -->
+<section class="science" id="science">
+  <div class="wrap">
+    <p class="kicker reveal">01 — The science</p>
+    <h2 class="reveal">Less NAD+.<br><span class="thin">Less energy to</span><br>run on.</h2>
+    <p class="lede reveal">This section does the job the competitors bury in small print: it shows the decline plainly, in one chart, before it asks for anything.</p>
+    <div class="science-grid">
+      <div class="science-img px reveal">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1600&auto=format&fit=crop" alt="Brain and cellular science — editorial image">
+        <div class="caption"><b>FIG. 03</b> &nbsp;—&nbsp; Energy · Focus · Recovery</div>
+      </div>
+      <div class="chart reveal reveal-d1">
+        <h3>NAD+ by age — the general picture*</h3>
+        <p>Illustrative chart for the design. Figures are the widely cited general science point, not a claim about this brand's product.</p>
+        <div class="bar-row"><label><span>Age 30</span><b>100 — baseline</b></label><div class="bar" style="--w:100%"><i></i></div></div>
+        <div class="bar-row"><label><span>Age 50</span><b>≈ 60</b></label><div class="bar" style="--w:60%"><i></i></div></div>
+        <div class="bar-row hot"><label><span>Age 70</span><b>≈ 35 — down up to 65%</b></label><div class="bar" style="--w:35%"><i></i></div></div>
+        <p class="chart-note">* NAD+ is reported in general scientific literature to decline by up to <b>65% between ages 30 and 70</b>. This page presents that as context only. No outcome, benefit or result is promised for any product shown here.</p>
+      </div>
+    </div>
+    <div class="science-points">
+      <article class="reveal"><b>01</b><h4>Energy, plainly explained</h4><p>What NAD+ does, in one line — no jargon wall, no miracle language.</p></article>
+      <article class="reveal reveal-d1"><b>02</b><h4>Why at home</h4><p>No IV clinic, no appointment, no afternoon lost. A routine that fits a real week.</p></article>
+      <article class="reveal reveal-d2"><b>03</b><h4>Proof before purchase</h4><p>Testing and certificates shown up front — the trust step competitors hide.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<!-- OVERWHELM -->
+<section class="overwhelm" id="noise">
+  <div class="wrap">
+    <p class="kicker reveal">The market, right now</p>
+    <h2 class="reveal">Too many<br>choices.<br><span class="accent">Too much noise.</span></h2>
+    <p class="lede reveal">Pens, kits, capsules, IV clinics, subscriptions, refills, discovery packs — this is what the three competitors already sell between them. It is a lot to hold in your head at once. That is the point.</p>
+    <div class="noise-grid" id="noiseGrid">
+      <div class="noise-card" data-speed="14"><b>NAD+ pen — £350</b><p>Holte Starter Kit. Pen, cartridges, travel case.</p></div>
+      <div class="noise-card light" data-speed="-10"><b>Explorer pen — from £160</b><p>VIVE. 500mg, 10 x 50mg doses.</p></div>
+      <div class="noise-card accent" data-speed="20"><b>IV clinic — £1,000–£2,000</b><p>A course, by appointment, in clinic.</p></div>
+      <div class="noise-card light" data-speed="-16"><b>NMN capsules</b><p>VIVE-NMN. Oral, daily, from £44.20.†</p></div>
+      <div class="noise-card" data-speed="10"><b>L-Glutathione pen kit</b><p>NAD+ At Home. The antioxidant pairing.</p></div>
+      <div class="noise-card light" data-speed="-8"><b>Liposomal capsules</b><p>Oral NAD+, no needles. 250mg.</p></div>
+      <div class="noise-card accent" data-speed="16"><b>GLYNAC</b><p>VIVE glutathione precursor, from £35.70.†</p></div>
+      <div class="noise-card" data-speed="-12"><b>Subscribe &amp; save 25%</b><p>Holte. Refills, discovery kits, 6-month supply.</p></div>
+    </div>
+    <div class="answer reveal">
+      <b>NadX cuts through it.<br>One range. One routine. One look.</b>
+      <a class="btn btn-accent" href="#shop" style="background:var(--ink)">See the three kits ↓</a>
+    </div>
+    <p class="compare-note reveal">† Competitor context only, from the research Daniel shared — Holte, VIVE / Inside Out Biotech and NAD+ At Home. Prices are theirs, shown here so the overwhelm is real, not invented. Nothing here is a NadX price.</p>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <p class="kicker reveal">02 — Choose your kit</p>
+        <h2 class="reveal">Three kits.<br><span class="thin">One daily habit.</span></h2>
+        <p class="lede reveal">Sample range only — kit names, contents and prices are placeholders to be confirmed with Daniel. Nothing here is a live price.</p>
+      </div>
+      <div class="toggle reveal" role="group" aria-label="Purchase type">
+        <button class="on" data-mode="once">One-time</button>
+        <button data-mode="sub">Subscribe <small>save —%</small></button>
+      </div>
+    </div>
+    <div class="kit-grid">
+      <article class="kit reveal">
+        <span class="kit-badge">Sample · Starter</span>
+        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop" alt="Starter kit — sample product image">
+        <div class="kit-body">
+          <h3>Starter Kit</h3><div class="sub">Sample name · Try it first</div>
+          <p>The lowest-commitment way in. For first-timers who want to try the routine before subscribing.</p>
+          <ul><li>Sample contents to be confirmed</li><li>Step-by-step guide included</li><li>Free UK delivery over £ —</li></ul>
+          <div class="price-row"><span class="price">£ —</span><small>one-time · sample price</small></div>
+          <button class="add-btn" data-name="Starter Kit (sample)">Add to cart — £ —</button>
+        </div>
+      </article>
+      <article class="kit featured reveal reveal-d1">
+        <span class="kit-badge teal">Sample · Most popular</span>
+        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1200&auto=format&fit=crop" alt="Smart kit — sample product image">
+        <div class="kit-body">
+          <h3>Smart Kit</h3><div class="sub">Sample name · The daily routine</div>
+          <p>The core kit. The everyday option, designed around a simple daily habit — not a one-off treatment.</p>
+          <ul><li>Sample contents to be confirmed</li><li>Daily routine card + reminders</li><li>Subscribe &amp; save —% (placeholder)</li></ul>
+          <div class="price-row"><span class="price">£ —</span><small>or £ — / month · sample</small><span class="save">Save —%</span></div>
+          <button class="add-btn" data-name="Smart Kit (sample)">Add to cart — £ —</button>
+        </div>
+      </article>
+      <article class="kit reveal reveal-d2">
+        <span class="kit-badge">Sample · Explorer</span>
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=1200&auto=format&fit=crop" alt="Explorer kit — sample product image">
+        <div class="kit-body">
+          <h3>Explorer Kit</h3><div class="sub">Sample name · Compact / travel</div>
+          <p>The compact option. For people who travel, or who want the smallest first step into NAD+.</p>
+          <ul><li>Sample contents to be confirmed</li><li>Compact, travel-friendly format</li><li>Free UK delivery over £ —</li></ul>
+          <div class="price-row"><span class="price">£ —</span><small>one-time · sample price</small></div>
+          <button class="add-btn" data-name="Explorer Kit (sample)">Add to cart — £ —</button>
+        </div>
+      </article>
+    </div>
+    <p class="kit-note">All prices shown as £ — are placeholders. Final kit names, contents and prices to be confirmed — no price on this page is real.</p>
+    <div class="shop-strip">
+      <div><b>Free UK delivery</b><p>Over £ —. Tracked, discreet packaging.</p></div>
+      <div><b>Subscribe &amp; save</b><p>Pause or cancel anytime. Save —% (placeholder).</p></div>
+      <div><b>Support included</b><p>Guidance before, during and after your first kit.†</p></div>
+      <div><b>30-day returns</b><p>Sample policy — final terms to be confirmed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof" id="proof">
+  <div class="wrap proof-grid">
+    <div class="reveal">
+      <p class="kicker">03 — Purity &amp; proof</p>
+      <h2>Don't take<br>our word<br>for it.</h2>
+      <p class="lede" style="color:#c9c9c7">This is what the design must prove on the page — with documents, not adjectives. The items below are the proof points to publish once verified; they are not verified claims about Daniel's product yet.</p>
+      <div class="proof-list">
+        <article><span class="num">01</span><div><h4>Certificate of Analysis — per batch</h4><p>Every batch published with its <b>CoA</b>, so a customer can check what they are buying before they buy it.</p></div></article>
+        <article><span class="num">02</span><div><h4>Third-party tested</h4><p>Independent lab testing — the standard competitors cite is <b>99.9% purity tested</b>.† Match it, then show the paperwork.</p></div></article>
+        <article><span class="num">03</span><div><h4>Pharma-grade / GMP standard</h4><p>Manufacturing standard stated plainly, with the certificate linked — not just the words on a label.†</p></div></article>
+      </div>
+      <div class="coa"><span>CoA — per batch</span><span>Third-party tested</span><span class="teal">Purity — to be verified</span><span>GMP — to be verified</span></div>
+    </div>
+    <div class="proof-img px reveal reveal-d1">
+      <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1600&auto=format&fit=crop" alt="Laboratory testing — proof and purity section">
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="kicker reveal">04 — How it works</p>
+    <h2 class="reveal">Three steps.<br><span class="thin">No clinic. No fuss.</span></h2>
+    <div class="steps">
+      <article class="step reveal"><img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?q=80&w=1200&auto=format&fit=crop" alt="Step one — choose your kit"><h3>Choose your kit</h3><p>Pick Starter, Smart or Explorer. Subscribe for the daily habit, or buy once to try it first.</p><span class="time">2 minutes</span></article>
+      <article class="step reveal reveal-d1"><img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?q=80&w=1200&auto=format&fit=crop" alt="Step two — follow the daily routine"><h3>Follow the daily routine</h3><p>One clear routine card in every kit. No guesswork, no jargon — just the next step, each day.</p><span class="time">Daily · sample routine</span></article>
+      <article class="step reveal reveal-d2"><img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=1200&auto=format&fit=crop" alt="Step three — track how you feel"><h3>Track how you feel</h3><p>Energy, focus, sleep — note it weekly. The routine is the product; the tracking keeps it honest.</p><span class="time">Weekly check-in</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare" id="compare">
+  <div class="wrap">
+    <p class="kicker reveal">05 — Compare</p>
+    <h2 class="reveal">At-home vs IV.<br><span class="thin">The honest maths.</span></h2>
+    <p class="lede reveal">Sample comparison for the design. Daniel's own prices are £ — until confirmed.</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th></th><th class="hl">At-home NAD+ — sample</th><th>IV NAD+ — clinic</th></tr></thead>
+        <tbody>
+          <tr><td><b>Price</b></td><td class="hl">£ — <span style="opacity:.7">(sample — to be confirmed)</span></td><td>£1,000–£2,000 per course†</td></tr>
+          <tr><td><b>Where</b></td><td class="hl">At home, on your schedule</td><td>In clinic, by appointment</td></tr>
+          <tr><td><b>Time</b></td><td class="hl">Minutes a day</td><td>Hours per session</td></tr>
+          <tr><td><b>Routine</b></td><td class="hl">Daily habit</td><td>One-off sessions</td></tr>
+          <tr><td><b>Support</b></td><td class="hl">Guidance included†</td><td>Clinic staff on the day</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note reveal">† Sample comparison — the IV range (£1,000–£2,000) and the “from £280 per 1,000mg” at-home reference are a competitor's published comparison, shown here for design reference only. They are not this brand's prices, and no saving or outcome is promised.</p>
+  </div>
+</section>
+
+<!-- REVIEWS PLACEHOLDER -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <p class="kicker reveal">06 — Reviews</p>
+    <h2 class="reveal">What people say.<br><span class="thin">Once they've said it.</span></h2>
+    <p class="lede reveal">No reviews on this page are real. This is the layout for genuine customer reviews once the brand has them — nothing here is quoted from a real customer.</p>
+    <div class="review-grid">
+      <article class="review reveal"><div><div class="stars">☆ ☆ ☆ ☆ ☆</div><p>“Sample review layout — real customer words go here once collected.”</p></div><small>— Customer name · Verified buyer · To be added</small></article>
+      <article class="review reveal reveal-d1"><div><div class="stars">☆ ☆ ☆ ☆ ☆</div><p>“Sample review layout — no rating shown until real reviews exist.”</p></div><small>— Customer name · Verified buyer · To be added</small></article>
+      <article class="review reveal reveal-d2"><div><div class="stars">☆ ☆ ☆ ☆ ☆</div><p>“Sample review layout — this space stays empty rather than inventing praise.”</p></div><small>— Customer name · Verified buyer · To be added</small></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <p class="kicker reveal">07 — FAQ</p>
+    <h2 class="reveal">Asked, answered.</h2>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q">What is NAD+? <span>+</span></button><div class="faq-a"><p>NAD+ is a molecule found in every cell, involved in turning food into energy. Levels are reported in general scientific literature to fall with age. This page explains the general science; it makes no promise about what any product will do for you.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How do I use the kit? <span>+</span></button><div class="faq-a"><p>Each kit ships with a step-by-step routine card. Final instructions depend on the confirmed product format, so the exact steps on this sample page are placeholders.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Is it tested? <span>+</span></button><div class="faq-a"><p>The design calls for a Certificate of Analysis per batch and independent third-party testing, published on the page. Those documents must be verified and linked before the site goes live — they are not claimed here.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What does it cost? <span>+</span></button><div class="faq-a"><p>Prices on this page are £ — placeholders. Final pricing, subscription saving and delivery terms are to be confirmed with Daniel.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Is this medical advice? <span>+</span></button><div class="faq-a"><p>No. Nothing on this page is medical advice. Speak to a qualified health professional before starting any supplement or treatment, especially if you are pregnant, breastfeeding, taking medication or managing a health condition.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enquiry" id="enquiry">
+  <div class="wrap enquiry-grid">
+    <div class="reveal">
+      <p class="kicker" style="color:#fff">08 — Stay in the loop</p>
+      <h2>Be first<br>to know.</h2>
+      <p>Join the list for launch news, the confirmed range and the real prices — when they exist. No spam, no selling your details.</p>
+      <form class="news-form" id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Notify me →</button></form>
+      <p class="form-msg" id="formMsg"></p>
+      <div class="enquiry-links"><a href="mailto:hello@example.co.uk">Enquire by email</a><a href="#shop">View the kits ↑</a></div>
+    </div>
+    <div class="reveal reveal-d1">
+      <p class="kicker" style="color:#fff">For Daniel — what this sample is</p>
+      <p style="margin-top:14px">A first design direction in your board's language: black, white and silver, with orange-red as the single loud accent and teal used sparingly. Cinematic hero, one clear chart, three sample kits, proof before purchase.</p>
+      <p>Next step: confirm the real kit range and the real prices — then this sample becomes a live store.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-logo">Nad<em>X</em></div><p>Initial design direction — sample store. Products and prices to be confirmed.</p></div>
+      <div><h5>Shop</h5><a href="#shop">Starter Kit — sample</a><a href="#shop">Smart Kit — sample</a><a href="#shop">Explorer Kit — sample</a><a href="#shop">Subscribe &amp; save — sample</a></div>
+      <div><h5>Learn</h5><a href="#science">The science</a><a href="#proof">Purity &amp; testing</a><a href="#compare">At-home vs IV</a><a href="#faq">FAQ</a></div>
+      <div><h5>Help</h5><a href="#enquiry">Contact / enquire</a><a href="#enquiry">Delivery — sample</a><a href="#enquiry">Returns — sample</a><a href="#enquiry">Privacy — sample</a></div>
+    </div>
+    <p class="disclaimer">Sample concept only. This page is a design direction, not a live shop and not medical advice. No product, price, review, credential or health claim on this page is confirmed. * NAD+ decline of up to 65% between ages 30 and 70 is the widely cited general science point. † Purity, GMP, nurse-support and competitor price references are shown as design / competitor context to be verified before launch. Speak to a qualified health professional before starting any supplement.</p>
+    <div class="foot-bottom"><span>© 2026 NadX — sample concept. All rights reserved.</span><span>Design direction · Not a finished site</span></div>
+  </div>
+</footer>
+
+<!-- Search -->
+<div class="search-panel" id="searchPanel"><div class="wrap"><input type="text" id="searchInput" placeholder="Search kits, science, FAQ…" aria-label="Search"><button id="searchClose">Close ✕</button></div></div>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer-head"><h3>Your cart (<span id="drawerCount">0</span>)</h3><button class="icon-btn" id="drawerClose" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" id="drawerBody"><p class="cart-empty">Your cart is empty.<br>Sample store — no checkout is live.</p></div>
+  <div class="drawer-foot"><div class="row"><span>Subtotal</span><span id="drawerTotal">£ —</span></div><button class="add-btn" id="checkoutBtn" style="margin-top:0">Checkout — sample</button><p style="font-size:12px;color:var(--grey);text-align:center;margin-top:10px">Sample cart only. Prices are £ — placeholders.</p></div>
+</aside>
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+// Scroll reveal + chart bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal,.chart').forEach(el=>io.observe(el));
+// Cinematic scroll engine — progress bar, hero zoom/parallax, scrub zoom, noise parallax
+const heroImg=document.querySelector('.hero-media img');
+const heroInner=document.querySelector('.hero-inner');
+const progress=document.getElementById('progress');
+const scrub=document.getElementById('scrub');
+const scrubImg=document.getElementById('scrubImg');
+const noiseCards=document.querySelectorAll('.noise-card[data-speed]');
+const pxImgs=document.querySelectorAll('.px img');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){
+  const y=window.scrollY, vh=window.innerHeight;
+  const max=document.documentElement.scrollHeight-vh;
+  if(progress) progress.style.width=(max>0?(y/max*100):0)+'%';
+  if(heroImg && y<vh*1.2 && !reduced){
+    const p=Math.min(y/vh,1);
+    heroImg.style.transform='translateY('+(y*.22)+'px) scale('+(1.08+p*.22)+')';
+    if(heroInner){heroInner.style.transform='translateY('+(-y*.12)+'px)';heroInner.style.opacity=String(1-p*.55)}
+  }
+  if(scrub && scrubImg && !reduced){
+    const r=scrub.getBoundingClientRect();
+    const p=Math.min(Math.max(-r.top/(r.height-vh),0),1);
+    scrubImg.style.transform='scale('+(1+p*.9)+') translateY('+(-p*4)+'%)';
+    document.querySelectorAll('.scrub-steps span').forEach((sp,i)=>{
+      sp.classList.toggle('on', p>=i/3 && p<(i+1)/3+0.01);
+    });
+  }
+  noiseCards.forEach(c=>{
+    if(reduced) return;
+    const r=c.getBoundingClientRect();
+    if(r.top<vh && r.bottom>0){
+      const p=(r.top+r.height/2-vh/2)/vh;
+      c.style.transform='translateY('+(p*parseFloat(c.dataset.speed))+'px) rotate('+(c.dataset.speed>0?2:-2)+'deg)';
+    }
+  });
+  pxImgs.forEach(im=>{
+    if(reduced) return;
+    const r=im.parentElement.getBoundingClientRect();
+    if(r.top<vh && r.bottom>0){
+      const p=(r.top+r.height/2-vh/2)/vh;
+      im.style.transform='scale(1.12) translateY('+(p*-24)+'px)';
+    }
+  });
+}
+let ticking=false;
+window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{onScroll();ticking=false});ticking=true}},{passive:true});
+onScroll();
+// Animated stat counters
+const counters=document.querySelectorAll('[data-count]');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const el=e.target, target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.decimals||'0',10);
+  const t0=performance.now(), dur=1400;
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1), ease=1-Math.pow(1-p,3);
+    el.textContent=(target*ease).toFixed(dec);
+    if(p<1) requestAnimationFrame(tick);
+  })(t0);
+  cio.unobserve(el);
+}),{threshold:.6});
+counters.forEach(el=>cio.observe(el));
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0'});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+  });
+});
+// Purchase toggle (sample — prices stay £ —)
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  showToast(b.dataset.mode==='sub'?'Subscribe & save —% (sample)':'One-time purchase (sample)');
+}));
+// Cart (sample, in-memory only)
+let cart=[];
+const drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay'),
+  body=document.getElementById('drawerBody'),countEl=document.getElementById('cartCount'),
+  dCount=document.getElementById('drawerCount'),toast=document.getElementById('toast');
+function renderCart(){
+  countEl.textContent=cart.length;dCount.textContent=cart.length;
+  if(!cart.length){body.innerHTML='<p class="cart-empty">Your cart is empty.<br>Sample store — no checkout is live.</p>';return}
+  body.innerHTML=cart.map((n,i)=>'<div class="cart-item"><img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=200&auto=format&fit=crop" alt=""><div><b>'+n+'</b><span>£ — · sample · Qty 1</span><br><button onclick="removeItem('+i+')" style="font-size:12px;color:#ff4d00;text-decoration:underline">Remove</button></div></div>').join('');
+}
+window.removeItem=i=>{cart.splice(i,1);renderCart()};
+function openDrawer(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('show')}
+document.getElementById('cartBtn').addEventListener('click',openDrawer);
+document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+overlay.addEventListener('click',closeDrawer);
+document.getElementById('checkoutBtn').addEventListener('click',()=>showToast('Sample checkout — no payment is live'));
+document.querySelectorAll('.add-btn[data-name]').forEach(b=>b.addEventListener('click',()=>{
+  cart.push(b.dataset.name);renderCart();
+  b.textContent='Added ✓';b.classList.add('added');showToast(b.dataset.name+' added to cart');
+  setTimeout(()=>{b.textContent='Add to cart — £ —';b.classList.remove('added')},1800);
+}));
+let toastT;function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),2600)}
+// Search panel
+const panel=document.getElementById('searchPanel'),input=document.getElementById('searchInput');
+document.getElementById('searchBtn').addEventListener('click',()=>{panel.classList.add('open');setTimeout(()=>input.focus(),300)});
+document.getElementById('searchClose').addEventListener('click',()=>panel.classList.remove('open'));
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){panel.classList.remove('open');const q=input.value.trim().toLowerCase();
+  const map={kit:'#shop',science:'#science',purity:'#proof',test:'#proof',how:'#how',compare:'#compare',faq:'#faq',review:'#reviews'};
+  const hit=Object.keys(map).find(k=>q.includes(k));showToast(hit?'Jumping to '+hit:'Sample search — try “kits” or “science”');
+  if(hit)document.querySelector(map[hit]).scrollIntoView({behavior:'smooth'});}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();panel.classList.remove('open')}});
+// Newsletter (sample — no data sent anywhere)
+document.getElementById('newsForm').addEventListener('submit',e=>{e.preventDefault();
+  document.getElementById('formMsg').textContent='Thanks — sample form only, no details were sent anywhere.';
+  e.target.reset();showToast('Sample signup — nothing sent');});
+renderCart();
+</script>
+</body>
+</html>
