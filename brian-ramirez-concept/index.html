@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Ramirez — Business Services, El Paso TX | Design Direction</title>
+<meta name="description" content="Initial design direction for Brian Ramirez, a large business-services company in El Paso, Texas. Sample layout only — business name, services and prices to be confirmed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e0e;--paper:#fafaf7;--white:#fff;--coral:#ff4d2e;--grey:#6b6b66;--line:rgba(14,14,14,.14);--display:'Archivo',sans-serif;--grotesk:'Space Grotesk',sans-serif;--body:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:0;background:none}
+::selection{background:var(--coral);color:#fff}
+.sample{display:inline-flex;align-items:center;gap:6px;font-family:var(--grotesk);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:5px 9px;border:1px solid currentColor;border-radius:99px}
+.sample i{width:6px;height:6px;border-radius:50%;background:var(--coral);display:inline-block}
+.announce{background:var(--ink);color:#fff;font-family:var(--grotesk);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:9px 16px}
+.announce b{color:var(--coral)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 28px}
+.logo{font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:-.03em;line-height:.9}
+.logo em{font-style:normal;color:var(--coral)}.logo small{display:block;font-family:var(--grotesk);font-size:9px;letter-spacing:.32em;color:var(--grey);margin-top:3px}
+.links{display:flex;gap:26px;font-family:var(--grotesk);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.cta{background:var(--ink);color:#fff;font-family:var(--grotesk);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;border-radius:99px}
+.cta:hover{background:var(--coral)}
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;min-height:94vh;display:flex;flex-direction:column}
+.hero-media{position:absolute;inset:0;overflow:hidden}.hero-media img{width:100%;height:118%;object-fit:cover;opacity:.55;filter:contrast(1.05);animation:push 24s ease-in-out infinite alternate}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,.92),rgba(14,14,14,.5) 55%,rgba(14,14,14,.15)),linear-gradient(0deg,rgba(14,14,14,.9),transparent 55%)}
+.hero-inner{position:relative;z-index:2;max-width:1360px;margin:0 auto;width:100%;padding:72px 28px 40px;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(52px,9vw,124px);line-height:.88;letter-spacing:-.04em;text-transform:uppercase}
+.hero h1 .coral{color:var(--coral)}.hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
+.hero-sub{max-width:580px;font-size:17px;color:#d8d8d5;margin-top:24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--grotesk);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:17px 28px;border-radius:99px}
+.btn-coral{background:var(--coral);color:#fff}.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+.hero-stats{display:flex;flex-wrap:wrap;margin-top:54px;border-top:1px solid rgba(255,255,255,.22)}
+.hero-stats div{flex:1;min-width:160px;padding:20px 22px 4px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:22px}
+.hero-stats strong{font-family:var(--display);font-size:32px;font-weight:900;display:block}.hero-stats strong em{font-style:normal;color:var(--coral)}
+.hero-stats p{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c9c9c7;margin-top:6px}
+.marquee{background:var(--coral);color:#fff;overflow:hidden;padding:13px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:scroll 26s linear infinite;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.marquee-track span{padding:0 22px}@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}section{padding:96px 0}
+.kicker{font-family:var(--grotesk);font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--coral);display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:28px;height:2px;background:var(--coral)}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(36px,5vw,66px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase;margin-top:16px}
+.lede{font-size:17px;color:#3d3d3a;max-width:620px;margin-top:18px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--coral);z-index:200}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+.hero h1 .line:nth-child(4) span{animation-delay:.36s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.hero-sub,.hero-ctas,.hero-stats{animation:fadeUp .9s ease both}
+.hero-ctas{animation-delay:.45s}.hero-stats{animation-delay:.6s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cards article{transition:transform .35s,box-shadow .35s;overflow:hidden}
+.cards article:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(14,14,14,.14)}
+.cards img{transition:transform .6s}
+.cards article:hover img{transform:scale(1.07)}
+.noise .big{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.noise .big.in{transform:scale(1.02)}
+.px{will-change:transform}
+.noise{background:var(--ink);color:#fff;text-align:center}
+.noise .big{font-family:var(--display);font-weight:900;font-size:clamp(64px,12vw,160px);line-height:.9;letter-spacing:-.04em}
+.noise .big em{font-style:normal;color:var(--coral)}
+.noise p{color:#b9b9b5;max-width:640px;margin:22px auto 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.cards img{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.cards article{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.cards h3{font-family:var(--display);font-size:20px;font-weight:800;text-transform:uppercase}
+.cards p{font-size:14px;color:#555550;margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split img{width:100%;height:520px;object-fit:cover;border-radius:20px}
+.ai{background:#fff}.ai-list{margin-top:32px}
+.ai-list article{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.ai-list .num{font-family:var(--display);font-size:26px;font-weight:900;color:var(--coral);min-width:44px}
+.ai-list h4{font-family:var(--grotesk);font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.ai-list p{font-size:14px;color:#555550;margin-top:5px;max-width:520px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.gallery figure{border-radius:16px;overflow:hidden;position:relative}
+.gallery img{width:100%;height:280px;object-fit:cover;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,14,14,.85);color:#fff;font-family:var(--grotesk);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
+.gallery figure.tall img{height:580px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.step{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff}
+.step b{font-family:var(--display);font-size:40px;font-weight:900;color:var(--coral)}
+.step h3{font-family:var(--display);font-size:21px;font-weight:800;text-transform:uppercase;margin-top:12px}
+.step p{font-size:14px;color:#555550;margin-top:8px}
+.faq-list{max-width:860px;margin-top:44px}.faq-item{border-top:1px solid var(--line);background:#fff}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px;font-family:var(--grotesk);font-size:16px;font-weight:700}
+.faq-q span{font-size:22px;color:var(--coral)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq-a p{padding:0 24px 24px;font-size:14px;color:#555550;max-width:720px}
+.enquiry{background:var(--coral);color:#fff}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.enquiry h2{color:#fff}.enquiry p{color:rgba(255,255,255,.9);margin-top:16px;max-width:480px}
+.form{display:flex;gap:10px;margin-top:28px;background:#fff;padding:6px;border-radius:99px;max-width:520px}
+.form input{flex:1;border:0;outline:0;padding:12px 16px;font-size:14px;background:transparent;min-width:0}
+.form button{background:var(--ink);color:#fff;font-family:var(--grotesk);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:99px}
+footer{background:var(--ink);color:#fff;padding:64px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot-grid h5{font-family:var(--grotesk);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9d9d99;margin-bottom:14px}
+.foot-grid a{display:block;font-size:14px;color:#c9c9c7;padding:5px 0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;gap:14px;font-size:12px;color:#8a8a86;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:var(--ink);color:#fff;font-family:var(--grotesk);font-size:13px;padding:14px 22px;border-radius:99px;z-index:120;transition:transform .4s}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:960px){.links{display:none}.cards,.steps{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:200px}.split,.enquiry-grid{grid-template-columns:1fr;gap:36px}.split img{height:340px}section{padding:64px 0}.foot-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero-media img{animation:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="announce">El Paso, Texas &nbsp;·&nbsp; <b>Sample concept — services to be confirmed</b> &nbsp;·&nbsp; Design direction, not a live site</div>
+<header><nav class="nav">
+<a class="logo" href="#top">BRIAN<em>·</em>RAMIREZ<small>BUSINESS SERVICES — SAMPLE</small></a>
+<div class="links"><a href="#services">Services</a><a href="#ai">AI support</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
+<a class="cta" href="#enquiry">Enquire</a>
+</nav></header>
+
+<section class="hero" id="top" style="padding:0">
+<div class="hero-media"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop" alt="Team working together in a modern office"></div>
+<div class="hero-inner">
+<div style="margin-bottom:20px"><span class="sample"><i></i>Initial sample — design direction</span></div>
+<h1><span class="line"><span>All the</span></span><span class="line"><span>moving parts.</span></span><span class="line"><span class="coral">One clear</span></span><span class="line"><span class="outline">partner.</span></span></h1>
+<p class="hero-sub">A large business-services team in El Paso, Texas, built to make work simpler for the businesses it serves. This concept shows how that story can be told clearly, with AI support where it actually helps.</p>
+<div class="hero-ctas"><a class="btn btn-coral" href="#enquiry">Start an enquiry →</a><a class="btn btn-ghost" href="#services">See services ↓</a></div>
+<div class="hero-stats">
+<div><strong><span data-count="99">0</span><em> people</em></strong><p>Team size up to 99, as supplied</p></div>
+<div><strong>ASAP</strong><p>Ready to go live</p></div>
+<div><strong>AI<em> ✓</em></strong><p>AI support wanted</p></div>
+<div><strong>TX</strong><p>El Paso, Texas</p></div>
+</div>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Clear services</span><span>✦</span><span>AI where it helps</span><span>✦</span><span>One team, one contact</span><span>✦</span><span>El Paso, Texas</span><span>✦</span><span>Clear services</span><span>✦</span><span>AI where it helps</span><span>✦</span><span>One team, one contact</span><span>✦</span><span>El Paso, Texas</span><span>✦</span></div></div>
+
+<section class="noise">
+<div class="wrap">
+<p class="kicker reveal" style="justify-content:center">The problem</p>
+<p class="big reveal">TOO MUCH<br><em>TO CHASE.</em></p>
+<p class="reveal">Emails, calls, suppliers, systems, deadlines. When a business grows, the work around the work grows faster. This site is built to make the first step simple: say what you need, and get a clear answer back.</p>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<p class="kicker reveal">01 — Services</p>
+<h2 class="reveal">What we can<br>take off<br>your plate.</h2>
+<p class="lede reveal">Sample service direction only. The real service list, names and details are to be confirmed with Brian. Nothing here is a confirmed offer.</p>
+<div class="cards">
+<article class="reveal"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1600&auto=format&fit=crop" alt="Business meeting"><h3>Business support</h3><p>Day-to-day support that keeps operations moving, without adding more to your team's plate.</p></article>
+<article class="reveal"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1600&auto=format&fit=crop" alt="Team planning"><h3>Client services</h3><p>Clear, professional handling for your customers, so every enquiry gets a proper answer.</p></article>
+<article class="reveal"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop" alt="Planning and documents"><h3>Operations &amp; planning</h3><p>Help organising the work behind the work, from planning to follow-through.</p></article>
+<article class="reveal"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop" alt="Modern office"><h3>Workplace support</h3><p>Practical support for a growing team and a busy office, in El Paso and beyond.</p></article>
+<article class="reveal"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1600&auto=format&fit=crop" alt="Presentation"><h3>Growth &amp; reporting</h3><p>Clear reporting on what is happening, so decisions are based on facts, not guesswork.</p></article>
+<article class="reveal"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop" alt="Team working together"><h3>A team you can reach</h3><p>One clear point of contact, a team of 30 to 99 people behind it, and a reply you can rely on.</p></article>
+</div>
+</div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+<div class="wrap">
+<p class="kicker reveal">In pictures</p>
+<h2 class="reveal">A team that<br>shows up.</h2>
+<p class="lede reveal">Real work, real people, real offices. Sample photos only, to show the feel of the business until Brian shares his own team photos.</p>
+<div class="gallery">
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="Team working together on laptops"><figcaption>Working together</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop" alt="Team meeting and planning"><figcaption>Planning the work</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1200&auto=format&fit=crop" alt="Professional business portrait"><figcaption>Professional, human</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Team collaborating"><figcaption>One team</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop" alt="Business professional"><figcaption>Ready to help</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1200&auto=format&fit=crop" alt="Working on a laptop"><figcaption>Getting it done</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?q=80&w=1200&auto=format&fit=crop" alt="Handshake with a client"><figcaption>Clients first</figcaption></figure>
+<figure class="reveal"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1200&auto=format&fit=crop" alt="Team in discussion"><figcaption>Clear answers</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="ai" id="ai">
+<div class="wrap split">
+<div class="reveal">
+<p class="kicker">02 — AI support</p>
+<h2>AI where it<br>actually helps.</h2>
+<p class="lede">Brian asked for AI expertise, definitely. This section shows AI as practical help, not hype: faster answers, clearer triage, and less chasing.</p>
+<div class="ai-list">
+<article><span class="num">01</span><div><h4>Smarter first reply</h4><p>Enquiries sorted and answered faster, so nothing important waits in an inbox.</p></div></article>
+<article><span class="num">02</span><div><h4>Less admin, more work</h4><p>Routine admin handled by smart tools, with people in charge of the decisions that matter.</p></div></article>
+<article><span class="num">03</span><div><h4>Clear reporting</h4><p>What is working, what is stuck, and what needs attention, in plain language.</p></div></article>
+</div>
+</div>
+<div class="reveal"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1600&auto=format&fit=crop" alt="Team using smart tools"></div>
+</div>
+</section>
+
+<section id="process">
+<div class="wrap">
+<p class="kicker reveal">03 — Process</p>
+<h2 class="reveal">Three steps.<br>No runaround.</h2>
+<div class="steps">
+<article class="step reveal"><b>01</b><h3>Tell us what you need</h3><p>One enquiry, in your own words. No long form, no jargon.</p></article>
+<article class="step reveal"><b>02</b><h3>Get a clear plan</h3><p>What we can do, what it covers, and what happens next, in plain language.</p></article>
+<article class="step reveal"><b>03</b><h3>We get on with it</h3><p>Your team gets support, and you get updates you can actually use.</p></article>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<p class="kicker reveal">04 — FAQ</p>
+<h2 class="reveal">Asked, answered.</h2>
+<div class="faq-list reveal">
+<div class="faq-item"><button class="faq-q">What does your team do? <span>+</span></button><div class="faq-a"><p>Business services for other businesses. The exact service list on this sample page is a direction to be confirmed with Brian, not a confirmed offer.</p></div></div>
+<div class="faq-item"><button class="faq-q">How fast can we start? <span>+</span></button><div class="faq-a"><p>As soon as possible is the aim in the brief. Timing depends on the confirmed scope, so the first enquiry is the quickest way to get a real answer.</p></div></div>
+<div class="faq-item"><button class="faq-q">Do you offer ongoing support? <span>+</span></button><div class="faq-a"><p>Maintenance and ongoing support are to be discussed. Brian asked for guidance from a professional on this, so the site should make that conversation easy.</p></div></div>
+<div class="faq-item"><button class="faq-q">What about AI? <span>+</span></button><div class="faq-a"><p>AI support is part of the brief. On the live site, AI features should be named clearly, with what they do and what they do not do, so clients know exactly what they are getting.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="enquiry" id="enquiry">
+<div class="wrap enquiry-grid">
+<div class="reveal">
+<p class="kicker" style="color:#fff">05 — Enquire</p>
+<h2>Let's make<br>work simpler.</h2>
+<p>Tell us what you need in your own words. We will come back with a clear next step, not a sales pitch.</p>
+<form class="form" id="form"><input type="email" required placeholder="Your work email" aria-label="Email address"><button type="submit">Enquire →</button></form>
+<p id="msg" style="font-size:13px;margin-top:12px;min-height:20px"></p>
+</div>
+<div class="reveal">
+<p class="kicker" style="color:#fff">For Brian — what this sample is</p>
+<p style="margin-top:14px">A first design direction in the video style: white space, bold black headlines, coral accent, cinematic photo hero, scroll reveal, and a clear story. No business name, service, price, review or claim here is confirmed.</p>
+<p>Next step: confirm the real service list and the first thing clients should do, then this sample becomes a live site.</p>
+</div>
+</div>
+</section>
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><div style="font-family:var(--display);font-size:30px;font-weight:900">BRIAN<em style="font-style:normal;color:var(--coral)">·</em>RAMIREZ</div><p style="font-size:13px;color:#9d9d99;margin-top:12px;max-width:320px">Initial design direction — sample site. Business name, services and prices to be confirmed.</p></div>
+<div><h5>Services</h5><a href="#services">Business support — sample</a><a href="#services">Client services — sample</a><a href="#services">Operations — sample</a></div>
+<div><h5>Help</h5><a href="#enquiry">Enquire</a><a href="#faq">FAQ</a><a href="#ai">AI support</a></div>
+</div>
+<p style="font-size:11px;color:#77776f;line-height:1.6;margin-top:28px;max-width:900px">Sample concept only. This page is a design direction, not a live site. No service, price, review, credential or claim on this page is confirmed.</p>
+<div class="foot-bottom"><span>© 2026 Brian Ramirez — sample concept.</span><span>Design direction · Not a finished site</span></div>
+</div></footer>
+
+<div class="toast" id="toast">Thanks — sample form only</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Animated counters (team size up to 99, as supplied)
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.count,s=Date.now();(function tick(){const p=Math.min((Date.now()-s)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})();cio.unobserve(el)}),{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// Scroll progress + scroll-driven parallax/zoom (rAF, respects reduced motion)
+const heroImg=document.querySelector('.hero-media img'),heroInner=document.querySelector('.hero-inner'),bar=document.getElementById('progress'),noiseBig=document.querySelector('.noise .big');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+  heroImg.style.animation='none'; // scroll-driven zoom takes over from the Ken Burns loop
+  let ticking=false;
+  window.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+    const y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(max>0?y/max*100:0)+'%';
+    if(y<innerHeight){heroImg.style.transform='translateY('+(y*.22)+'px) scale('+(1.06+y/innerHeight*.14)+')';heroInner.style.transform='translateY('+(-y*.08)+'px)';heroInner.style.opacity=Math.max(1-y/(innerHeight*.85),0)}
+    if(noiseBig){const r=noiseBig.getBoundingClientRect();if(r.top<innerHeight*.8)noiseBig.classList.add('in')}
+    ticking=false;});},{passive:true});
+}
+document.querySelectorAll('.faq-item').forEach(item=>{const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');q.addEventListener('click',()=>{const open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0'});if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}})});
+let t;function showToast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),2600)}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').textContent='Thanks — sample form only, no details were sent anywhere.';e.target.reset();showToast('Sample enquiry — nothing sent')});
+</script>
+</body>
+</html>

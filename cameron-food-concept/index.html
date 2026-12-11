@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Delivery, Done Locally | Initial Sample Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#ff4d2e;--cream:#fff8f1;--ink:#191512;--char:#2b2521;--muted:#6f655e;--line:#eee3d8;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Archivo',sans-serif;line-height:1.02;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.announce{background:var(--ink);color:#fff;text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px}
+.announce b{color:#ffb59f}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:16px 24px}
+.logo{font-family:'Archivo';font-weight:900;font-size:24px;letter-spacing:-.03em}.logo span{color:var(--coral)}
+.navlinks{display:flex;gap:28px;font-size:14px;font-weight:600}
+.navlinks a:hover{color:var(--coral)}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-family:'Archivo';font-weight:700;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:15px}
+.btn:hover{background:#e63e20}
+.btn.ghost{background:var(--ink)}
+.cartbtn{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;font-family:'Archivo'}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero-img{position:absolute;inset:0;animation:kenburns 22s ease-in-out infinite alternate}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translateY(-12px)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72))}
+.hero-content{position:relative;z-index:2;color:#fff;max-width:1200px;margin:0 auto;padding:90px 24px 70px;width:100%}
+.eyebrow{display:inline-block;background:var(--coral);color:#fff;font-family:'Archivo';font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(48px,8vw,104px);font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:#ff8a6b}
+.hero p{font-size:20px;max-width:620px;margin:22px 0 28px;color:#f3e9e2}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-cta .btn.ghost{background:#fff;color:var(--ink)}
+.searchbar{margin-top:34px;background:#fff;border-radius:16px;padding:8px;display:flex;gap:8px;max-width:640px;color:var(--ink)}
+.searchbar input{flex:1;border:0;outline:0;padding:12px 14px;font-size:16px;font-family:'Inter'}
+.marquee{background:var(--coral);color:#fff;overflow:hidden;padding:16px 0;font-family:'Archivo';font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.marquee span{display:inline-block;animation:scroll 22s linear infinite;padding-right:40px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.kicker{font-family:'Archivo';font-weight:800;color:var(--coral);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(36px,5vw,60px);font-weight:900;text-transform:uppercase;margin:14px 0 16px}
+.lead{font-size:18px;color:var(--muted);max-width:680px}
+.bigstat{background:var(--ink);color:#fff;padding:80px 0;text-align:center}
+.bigstat h2{font-size:clamp(44px,7vw,88px)}
+.bigstat h2 span{color:var(--coral)}
+.bigstat p{color:#cfc4bc;max-width:640px;margin:18px auto 0;font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.card-img{height:230px;overflow:hidden}
+.card-img img{transition:transform .8s ease}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-body{padding:22px}
+.card-body h3{font-size:22px;margin-bottom:6px}
+.card-body p{color:var(--muted);font-size:15px}
+.tag{display:inline-block;background:var(--cream);border:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.price{font-family:'Archivo';font-weight:800;font-size:20px;margin-top:14px}
+.price small{color:var(--muted);font-weight:500;font-size:14px}
+.add{margin-top:14px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px;font-family:'Archivo';font-weight:700;cursor:pointer}
+.add:hover{background:var(--coral)}
+.step{border-top:3px solid var(--coral);padding-top:22px}
+.step b{font-family:'Archivo';font-size:52px;color:var(--coral);display:block;line-height:1}
+.step h3{font-size:24px;margin:12px 0 8px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.split-img{border-radius:24px;overflow:hidden;height:520px}
+.check{list-style:none;margin-top:22px}
+.check li{padding:12px 0 12px 36px;position:relative;border-bottom:1px solid var(--line);font-weight:500}
+.check li::before{content:"✓";position:absolute;left:0;top:12px;color:var(--coral);font-weight:900}
+.coverage{background:var(--cream)}
+.pillrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-family:'Archivo';font-weight:700}
+.faq{max-width:820px;margin:40px auto 0}
+.faq details{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px;background:#fff}
+.faq summary{font-family:'Archivo';font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+.faq p{color:var(--muted);margin-top:10px}
+.enquiry{background:var(--ink);color:#fff}
+.enquiry .lead{color:#cfc4bc}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;max-width:820px}
+form input,form select,form textarea{width:100%;padding:15px 16px;border-radius:12px;border:1px solid #444;background:#262019;color:#fff;font-family:'Inter';font-size:15px}
+form textarea{grid-column:1/-1;min-height:120px}
+form .full{grid-column:1/-1}
+footer{padding:44px 0;background:#120e0c;color:#9a8f88;font-size:14px}
+.sample{position:fixed;bottom:16px;left:16px;right:16px;z-index:60;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-size:13px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sample b{color:#ffb59f}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:#fff;z-index:100;transform:translateX(105%);transition:transform .4s ease;padding:28px;box-shadow:-20px 0 60px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer h3{font-size:26px}
+.drawer p{color:var(--muted);margin-top:10px}
+.drawer .close{margin-top:auto}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.grid3,.grid2,.split{grid-template-columns:1fr}.navlinks{display:none}form{grid-template-columns:1fr}section{padding:64px 0}.split-img{height:340px}}
+</style>
+</head>
+<body>
+<div class="announce">Initial sample concept <b>•</b> A design direction, not a finished site <b>•</b> Smithfield, VA</div>
+<header><nav class="nav">
+<a class="logo" href="#">LOCAL<span>EATS</span></a>
+<div class="navlinks"><a href="#how">How it works</a><a href="#directory">Restaurants</a><a href="#menu">Menu</a><a href="#faq">FAQ</a><a href="#enquiry">Enquire</a></div>
+<button class="cartbtn" onclick="toggleCart(true)">Basket (<span id="count">0</span>)</button>
+</nav></header>
+
+<section class="hero"><div class="hero-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80&auto=format&fit=crop" alt="Fresh food served on a plate"></div>
+<div class="hero-content">
+<span class="eyebrow">Delivery food, built for local places</span>
+<h1>Good food,<br>delivered fast,<br><em>for less.</em></h1>
+<p>Your favourite local kitchens in one place. Order in minutes, follow your food from kitchen to door, and keep more of every order with the places you love.</p>
+<div class="hero-cta"><a class="btn" href="#directory">Browse restaurants</a><a class="btn ghost" href="#how">How it works</a></div>
+<div class="searchbar"><input type="text" placeholder="Search a cuisine, a dish, or a craving"><button class="btn" type="button">Search</button></div>
+</div></section>
+
+<div class="marquee"><span>Pizza • Burgers • Tacos • Asian • Desserts • Healthy • Local kitchens • Fast delivery • Lower fees •&nbsp;</span><span>Pizza • Burgers • Tacos • Asian • Desserts • Healthy • Local kitchens • Fast delivery • Lower fees •&nbsp;</span></div>
+
+<section id="how"><div class="wrap reveal">
+<span class="kicker">Simple by design</span>
+<h2>Order. Cook. Deliver.</h2>
+<p class="lead">No long menus to wade through and no maze at checkout. Three clear steps, then dinner is on its way.</p>
+<div class="grid3">
+<div class="step"><b>01</b><h3>Choose your food</h3><p>Browse local restaurants by cuisine, pick your dishes, and build your basket in a couple of taps.</p></div>
+<div class="step"><b>02</b><h3>The kitchen cooks</h3><p>Your order goes straight to the restaurant. Fresh, made to order, and packed ready for the road.</p></div>
+<div class="step"><b>03</b><h3>Delivered to your door</h3><p>Track your rider, get a clear arrival time, and enjoy food that still tastes like it just left the kitchen.</p></div>
+</div></div></section>
+
+<section class="bigstat reveal"><div class="wrap">
+<h2>The big apps take <span>a big cut.</span></h2>
+<p>High commission fees squeeze small kitchens and push prices up for everyone. This direction is built the other way round, with lower costs for local restaurants and fairer prices for the people ordering.</p>
+</div></section>
+
+<section id="directory" style="background:var(--cream)"><div class="wrap reveal">
+<span class="kicker">Restaurant directory</span>
+<h2>Find your craving</h2>
+<p class="lead">Sample cuisine cards to show how the directory would feel. Real restaurant names and menus would be added once listings are confirmed.</p>
+<div class="grid3">
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80&auto=format&fit=crop" alt="Pizza"></div><div class="card-body"><span class="tag">Pizza</span><h3>Pizza</h3><p>Wood fired, thin crust and classic favourites, hot from the oven.</p><p class="price">From $ —</p></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80&auto=format&fit=crop" alt="Burgers"></div><div class="card-body"><span class="tag">Burgers</span><h3>Burgers</h3><p>Stacked, saucy and made to order, with sides worth ordering too.</p><p class="price">From $ —</p></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1200&q=80&auto=format&fit=crop" alt="Tacos"></div><div class="card-body"><span class="tag">Tacos</span><h3>Tacos</h3><p>Fresh fillings, warm tortillas and plenty of flavour in every bite.</p><p class="price">From $ —</p></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=1200&q=80&auto=format&fit=crop" alt="Asian food"></div><div class="card-body"><span class="tag">Asian</span><h3>Asian</h3><p>Noodles, rice dishes and sushi, made fresh and packed with care.</p><p class="price">From $ —</p></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&q=80&auto=format&fit=crop" alt="Desserts"></div><div class="card-body"><span class="tag">Desserts</span><h3>Desserts</h3><p>Sweet finishes, baked treats and something for every sweet tooth.</p><p class="price">From $ —</p></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80&auto=format&fit=crop" alt="Healthy food"></div><div class="card-body"><span class="tag">Healthy</span><h3>Healthy</h3><p>Fresh bowls, salads and lighter plates that still feel like a treat.</p><p class="price">From $ —</p></div></div>
+</div></div></section>
+
+<section id="menu"><div class="wrap reveal">
+<span class="kicker">Online store</span>
+<h2>Tonight's menu, in one place</h2>
+<p class="lead">Sample menu cards. Prices are placeholders, shown as $ —, until real menus and prices are confirmed.</p>
+<div class="grid3">
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80&auto=format&fit=crop" alt="Pizza"></div><div class="card-body"><span class="tag">Pizza</span><h3>Sample Pizza</h3><p>Sample dish description. Size, toppings and extras to be confirmed.</p><p class="price">$ — <small>per item</small></p><button class="add" onclick="addItem()">Add to basket</button></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1200&q=80&auto=format&fit=crop" alt="Burger and fries"></div><div class="card-body"><span class="tag">Burgers</span><h3>Sample Burger Meal</h3><p>Sample dish description. Burger, fries and drink options to be confirmed.</p><p class="price">$ — <small>per meal</small></p><button class="add" onclick="addItem()">Add to basket</button></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1200&q=80&auto=format&fit=crop" alt="Noodles"></div><div class="card-body"><span class="tag">Asian</span><h3>Sample Noodle Bowl</h3><p>Sample dish description. Noodle, broth and topping options to be confirmed.</p><p class="price">$ — <small>per bowl</small></p><button class="add" onclick="addItem()">Add to basket</button></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=1200&q=80&auto=format&fit=crop" alt="Shared food table"></div><div class="card-body"><span class="tag">Sharing</span><h3>Sample Sharing Platter</h3><p>Sample dish description. A spread for the table, details to be confirmed.</p><p class="price">$ — <small>per platter</small></p><button class="add" onclick="addItem()">Add to basket</button></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop" alt="Fresh bowl"></div><div class="card-body"><span class="tag">Healthy</span><h3>Sample Fresh Bowl</h3><p>Sample dish description. Fresh ingredients and dressing to be confirmed.</p><p class="price">$ — <small>per bowl</small></p><button class="add" onclick="addItem()">Add to basket</button></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=1200&q=80&auto=format&fit=crop" alt="Ice cream dessert"></div><div class="card-body"><span class="tag">Desserts</span><h3>Sample Dessert</h3><p>Sample dish description. Flavours and sizes to be confirmed.</p><p class="price">$ — <small>per item</small></p><button class="add" onclick="addItem()">Add to basket</button></div></div>
+</div></div></section>
+
+<section><div class="wrap split reveal">
+<div class="split-img"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80&auto=format&fit=crop" alt="Local restaurant interior"></div>
+<div><span class="kicker">For local restaurants</span><h2>Built to help small kitchens win</h2><p class="lead">A delivery platform should work for the people cooking the food, not only for the app.</p><ul class="check"><li>Lower fees than the big delivery apps, so more stays with the restaurant</li><li>A simple dashboard to manage menus, hours and orders</li><li>Your restaurant, your menu, your regulars, in one directory</li><li>Clear order tracking for you and for your customers</li></ul></div>
+</div></section>
+
+<section class="coverage"><div class="wrap reveal">
+<span class="kicker">Delivery coverage</span>
+<h2>Starting local, growing wide</h2>
+<p class="lead">Sample coverage areas for the first launch. Exact delivery zones, times and fees would be confirmed before launch.</p>
+<div class="pillrow"><span class="pill">Smithfield, VA</span><span class="pill">Sample area 1</span><span class="pill">Sample area 2</span><span class="pill">Sample area 3</span><span class="pill">Sample area 4</span></div>
+<div class="grid2" style="margin-top:40px">
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80&auto=format&fit=crop" alt="Restaurant dining room"></div><div class="card-body"><h3>Collection, too</h3><p>Prefer to pick it up yourself. Order ahead, skip the queue, and collect when it suits you.</p></div></div>
+<div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200&q=80&auto=format&fit=crop" alt="Burger"></div><div class="card-body"><h3>Hot, fresh, on time</h3><p>Orders are timed around the kitchen, so food arrives fresh rather than lukewarm.</p></div></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap reveal" style="text-align:center">
+<span class="kicker">Questions</span><h2>Before you order</h2>
+<div class="faq" style="text-align:left">
+<details><summary>How is this cheaper than the big apps?</summary><p>The direction is built around lower fees for restaurants, which helps keep menu prices fairer for customers. Exact fees would be confirmed before launch.</p></details>
+<details><summary>Can I order from more than one restaurant?</summary><p>Each order is placed with one restaurant at a time in this sample flow, so food arrives together and fresh.</p></details>
+<details><summary>How do I track my delivery?</summary><p>After checkout, the sample flow shows order updates from kitchen to rider to door, with a clear arrival time.</p></details>
+<details><summary>Can my restaurant join?</summary><p>Yes, the directory is made for local restaurants. Use the enquiry form below and we can talk through menus, fees and launch.</p></details>
+<details><summary>What payment methods are accepted?</summary><p>Payment options would be confirmed before launch. This sample shows a card and online payment flow.</p></details>
+</div></div></section>
+
+<section class="enquiry" id="enquiry"><div class="wrap reveal">
+<span class="kicker">Enquire</span>
+<h2>Hungry, or running a kitchen?</h2>
+<p class="lead">Tell us what you need, whether you want to order, list a restaurant, or talk about the platform. This is a sample form for the concept only.</p>
+<form onsubmit="event.preventDefault();document.getElementById('thanks').style.display='block'">
+<input type="text" placeholder="Your name" required>
+<input type="email" placeholder="Email address" required>
+<select><option>I want to order food</option><option>I run a restaurant</option><option>I want to deliver</option><option>Something else</option></select>
+<input type="text" placeholder="Town or area">
+<textarea placeholder="Your message"></textarea>
+<button class="btn full" type="submit">Send enquiry</button>
+<p id="thanks" style="display:none;color:#ffb59f" class="full">Thank you. This is a sample form, so nothing has been sent.</p>
+</form></div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>LOCALEATS • Initial sample concept</span><span>Smithfield, VA • Design direction, not a finished site</span></div></footer>
+
+<div class="drawer" id="drawer"><h3>Your basket</h3><p id="drawerText">Your basket is empty for now. Add a sample dish from the menu to see how it would look.</p><p style="font-family:'Archivo';font-weight:800;font-size:20px;color:var(--ink)">Total: $ —</p><button class="btn close" onclick="toggleCart(false)">Continue browsing</button></div>
+<div class="sample"><b>Initial sample / design direction</b> — not a finished site. Prices shown as $ —, restaurant names and menus are samples only.</div>
+
+<script>
+let n=0;
+function addItem(){n++;document.getElementById('count').textContent=n;document.getElementById('drawerText').textContent=n+' sample item(s) in your basket. Prices are placeholders, shown as $ —.';toggleCart(true)}
+function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hero-img');if(h&&window.scrollY<900){h.style.transform='translateY('+(window.scrollY*0.18)+'px)'}});
+</script>
+</body>
+</html>
